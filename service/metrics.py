@@ -7,6 +7,7 @@ from prometheus_client import Counter, Gauge, Histogram
 
 # Provider calls: is the vendor healthy, and what does it cost?
 REQUESTS = Counter("llm_requests_total", "Provider calls by outcome", ["client_type", "result"])
+RETRIES = Counter("llm_retries_total", "Failed provider calls that were tried again", ["client_type", "reason"])
 LATENCY = Histogram("llm_request_seconds", "Time one provider call took", ["client_type"],
                     buckets=(0.5, 1, 2, 3, 4, 5, 7.5, 10, 15, 30))   # a default answer takes about 3.7 s
 TOKENS = Counter("llm_tokens_total", "Tokens used", ["direction"])

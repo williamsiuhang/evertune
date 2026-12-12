@@ -16,6 +16,7 @@ PARALLELISM = 64
 class FakeLLM:
     def __init__(self, error=None):
         self.calls, self.error = [], error
+        self.errors = []          # raised one per call, before any answer
         self.delay, self.in_flight, self.peak = 0, 0, 0
 
     async def ask_generic_question(self, system_prompt, question, temperature):
@@ -24,6 +25,8 @@ class FakeLLM:
         self.peak = max(self.peak, self.in_flight)
         await asyncio.sleep(self.delay)
         self.in_flight -= 1
+        if self.errors:
+            raise self.errors.pop(0)
         if self.error:
             raise self.error
         return LLM.SimpleResponse(answer="HubSpot.", input_tokens=36, output_tokens=5)
@@ -37,6 +40,7 @@ def fake(monkeypatch):
     monkeypatch.setattr(service, "slots", asyncio.Semaphore(PARALLELISM))
     monkeypatch.setattr(service, "batch_slots", asyncio.Semaphore(PARALLELISM - service.CHAT_RESERVED))
     monkeypatch.setattr(service, "pending", 0)
+    monkeypatch.setattr(service, "RETRY_BACKOFF_S", 0)   # retry at once, so tests stay fast
     fake.usage = []
 
     async def save(*row):
@@ -75,7 +79,59 @@ def test_chat_without_a_user_message_is_rejected(fake):
 def test_provider_failure_becomes_502(fake):
     fake.error = httpx.ReadTimeout("slow")
     response = client.post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "Best CRM?"}]})
-    assert response.status_code == 502
+    assert response.status_code == 502 and response.json()["detail"] == "provider error: timeout"
+
+
+# --- retries ---------------------------------------------------------------
+
+def http_error(status, headers=None):
+    return httpx.HTTPStatusError("x", request=httpx.Request("POST", "http://provider"),
+                                 response=httpx.Response(status, headers=headers))
+
+
+CHAT = {"messages": [{"role": "user", "content": "Best CRM?"}]}
+
+
+def test_a_429_and_a_500_are_retried_until_an_answer_comes(fake):
+    fake.errors = [http_error(429), http_error(500)]
+    assert client.post("/v1/chat/completions", json=CHAT).status_code == 200
+    assert [row[7] for row in fake.usage] == ["http_429", "http_500", "ok"]
+
+
+def test_retries_stop_after_max_retries(fake):
+    fake.error = http_error(503)
+    response = client.post("/v1/chat/completions", json=CHAT)
+    assert response.status_code == 502 and response.json()["detail"] == "provider error: http_503"
+    assert len(fake.calls) == service.MAX_RETRIES + 1
+
+
+@pytest.mark.parametrize("status", [400, 401, 402, 403, 404])
+def test_a_request_the_provider_rejects_is_not_retried(fake, status):
+    fake.error = http_error(status)
+    assert client.post("/v1/chat/completions", json=CHAT).status_code == 502
+    assert len(fake.calls) == 1
+
+
+def test_a_bug_in_the_provider_is_not_retried(fake):
+    fake.error = KeyError("choices")
+    assert client.post("/v1/chat/completions", json=CHAT).json()["detail"] == "provider error: KeyError"
+    assert len(fake.calls) == 1
+
+
+def test_retry_delay(monkeypatch):
+    monkeypatch.setattr(service, "RETRY_BACKOFF_S", 1)
+    assert service.retry_delay(http_error(429, {"Retry-After": "7"}), 0) == 7       # the provider's own figure
+    assert service.retry_delay(http_error(429, {"Retry-After": "900"}), 0) == service.RETRY_AFTER_CAP_S
+    assert 0.5 <= service.retry_delay(http_error(500), 0) <= 1.5                   # about 1 s, then about 2 s
+    assert 1.0 <= service.retry_delay(httpx.ConnectError("down"), 1) <= 3.0
+    assert service.retry_delay(http_error(400), 0) is None
+
+
+def test_a_batch_request_that_fails_once_is_completed(fake):
+    fake.errors = [http_error(429)]
+    with TestClient(service.app) as live:
+        batch = finished(live, live.post("/v1/batches", json={"prompts": ["a", "b"]}).json()["id"])
+    assert (batch["completed"], batch["failed"]) == (2, 0)
 
 
 # --- batch -----------------------------------------------------------------
@@ -105,7 +161,7 @@ def test_a_failed_request_does_not_stop_the_batch(fake):
     with TestClient(service.app) as live:
         batch = finished(live, live.post("/v1/batches", json={"prompts": ["a", "b"]}).json()["id"])
     assert (batch["completed"], batch["failed"]) == (0, 2)
-    assert batch["results"][0]["error"] == "ReadTimeout"
+    assert batch["results"][0]["error"] == "timeout"
 
 
 def test_batch_leaves_slots_free_for_chat(fake):
@@ -141,7 +197,8 @@ def test_every_call_is_saved_as_a_usage_record(fake):
 def test_a_failed_call_is_saved_too(fake):
     fake.error = httpx.ReadTimeout("slow")
     client.post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "Best CRM?"}]})
-    assert [(row[0], row[1], row[3], row[4], row[7]) for row in fake.usage] == [("default", "chat", 0, 0, "ReadTimeout")]
+    # One record per attempt: the first call and two retries.
+    assert [(row[0], row[1], row[3], row[4], row[7]) for row in fake.usage] == [("default", "chat", 0, 0, "timeout")] * 3
 
 
 def test_batch_usage_is_recorded_under_the_callers_project(fake):

@@ -523,6 +523,33 @@ The project behind our requests is OpenRouter's, not ours. Its real quota is unk
 
 **Evidence.** `experiments/results/h_concurrency_sweep_20261212T170917Z.json` (8,032 requests), `h_answers_20261212T170917Z.jsonl` (answer texts, 11 MB, kept locally and not committed), `h_concurrency_sweep_20261212T165808Z.json` (trial). Script: `experiments/h_concurrency_sweep.py`; its stop rules were checked against a fake server before the run. Issue #2, section H.
 
+## Phase 2 log: the service
+
+### 2026-12-12: Retries cut failed batch requests from 20.6% to 0.9% against a provider failing 21% of calls
+
+**What happened.** The service was pointed at the fake provider (`loadtest/fake_provider.py`), set to refuse 15% of calls with a 429, fail 5% with a 500, give no reply to 1%, and answer the rest in 0.5 s. The same batch (40 prompts × 25 samples, 1,000 requests) ran twice, with one chat request sent during each. No real provider calls; cost $0.
+
+| | Retries off (`MAX_RETRIES=0`) | Retries on (`MAX_RETRIES=2`) |
+| --- | --- | --- |
+| Batch requests completed | 794 | 991 |
+| Batch requests failed | 206 (20.6%) | 9 (0.9%) |
+| What the failures were | 134 × 429, 60 × 500, 12 timeouts | 6 × 429, 3 × 500 |
+| Time for the batch | 39 s | 79 s |
+| Calls the fake provider received | 1,001 | 1,247 |
+| Chat request sent during the batch | 200 in 0.5 s | 200 in 0.5 s |
+
+**What it means.**
+- With three attempts, a request fails only if all three do: 0.21³ is 0.9%, which is what was measured.
+- Retries cost time, not correctness: 246 extra calls and twice the wall time. The extra time is probably the 30 s timeout on hung calls, which a retried request can hit again; it was not broken down.
+- Chat kept its reserved slots and was not slowed by the failing batch.
+- Each attempt is saved as a usage record, so the 429s, 500s and timeouts are countable afterwards by `result`.
+
+**What this does not establish.** The fault rates are invented; the real provider returned no errors in about 9,000 requests. Faults here are independent per call, while a real outage fails many calls in a row, which three quick attempts would not ride out. Answers are a fixed text at 0.5 s, not real ones at 3.7 s.
+
+**Not handled yet.** A truncated answer (`finish_reason: "length"`) is still returned as a success, and an error inside an HTTP 200 surfaces as a `KeyError` and is not retried. Both belong in the provider.
+
+**Evidence.** `tests/integration/test_service_with_fake_provider.py`; the README section "Testing against the fake provider" reproduces the run. Issue #13.
+
 ## Before the switch: Vertex AI (superseded)
 
 These entries are from the original version of the exercise, Gemini 2.5 Flash on Vertex AI. No successful request was ever made there.

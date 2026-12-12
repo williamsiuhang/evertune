@@ -26,6 +26,10 @@
     {
       "key": "batchId",
       "value": ""
+    },
+    {
+      "key": "fakeUrl",
+      "value": "http://localhost:8001"
     }
   ],
   "item": [
@@ -377,6 +381,113 @@
             }
           ],
           "response": []
+        }
+      ]
+    },
+    {
+      "name": "Fake provider (fault injection)",
+      "description": "Free. Only has an effect while the service is pointed at the fake provider; see the README.",
+      "item": [
+        {
+          "name": "Show faults and counts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fakeUrl}}/faults",
+              "host": [
+                "{{fakeUrl}}"
+              ],
+              "path": [
+                "faults"
+              ]
+            },
+            "description": "The current settings and how many of each response were served."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inject 429s and 500s",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{fakeUrl}}/faults",
+              "host": [
+                "{{fakeUrl}}"
+              ],
+              "path": [
+                "faults"
+              ]
+            },
+            "description": "Fail 15% of requests with a 429 and 5% with a 500.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rate_429\": 0.15,\n  \"rate_500\": 0.05,\n  \"latency_s\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset faults",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{fakeUrl}}/faults",
+              "host": [
+                "{{fakeUrl}}"
+              ],
+              "path": [
+                "faults"
+              ]
+            },
+            "description": "Back to the defaults; counts cleared."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

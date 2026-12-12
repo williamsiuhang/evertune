@@ -13,6 +13,9 @@ Both share one concurrency limit of parallelism(). Batch work may use all
 of it except a few slots kept free for chat, so a person is not left
 waiting behind a large batch.
 
+A provider call that fails with a 429, a 5xx, a timeout or a dropped
+connection is tried again, up to MAX_RETRIES times.
+
 Every provider call is counted in Prometheus metrics (GET /metrics) and
 saved as a usage record (GET /v1/projects/{id}/usage). The project is the
 caller's bearer token; real auth is out of scope.
@@ -20,6 +23,7 @@ caller's bearer token; real auth is out of scope.
 import asyncio
 import logging
 import os
+import random
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -54,6 +58,11 @@ metrics.CHAT_RESERVED.set(CHAT_RESERVED)
 # Refuse new batches beyond this backlog: about 10 minutes of work at the
 # 17 answers per second that 64 in flight gives (docs/findings.md, H).
 MAX_PENDING = int(os.getenv("MAX_PENDING", "10000"))
+# Extra attempts after a failed provider call, and the wait before the first
+# one; each further wait doubles. A 429 that carries Retry-After waits that long instead.
+MAX_RETRIES = int(os.getenv("MAX_RETRIES", "2"))
+RETRY_BACKOFF_S = float(os.getenv("RETRY_BACKOFF_S", "1"))
+RETRY_AFTER_CAP_S = 30     # never wait longer than this on the provider's say-so
 batches: dict[str, dict] = {}
 pending = 0                # batch requests accepted but not finished
 running = set()            # keeps batch tasks alive until they finish
@@ -80,31 +89,69 @@ def project_of(authorization: str | None) -> str:
     return (authorization or "").removeprefix("Bearer ").strip() or "default"
 
 
+def outcome(error: Exception) -> str:
+    """A short name for a failed provider call: 'http_429', 'timeout', 'connection', or the exception's name."""
+    if isinstance(error, httpx.HTTPStatusError):
+        return f"http_{error.response.status_code}"
+    if isinstance(error, httpx.TimeoutException):
+        return "timeout"
+    if isinstance(error, httpx.TransportError):
+        return "connection"
+    return type(error).__name__
+
+
+def retry_delay(error: Exception, attempt: int) -> float | None:
+    """Seconds to wait before trying again, or None when a retry cannot help."""
+    if isinstance(error, httpx.HTTPStatusError):
+        status = error.response.status_code
+        if status != 429 and status < 500:   # 400, 401, 402, 403, 404 fail the same way every time (docs/findings.md, D)
+            return None
+        retry_after = error.response.headers.get("Retry-After", "")
+        if retry_after.isdigit():
+            return min(int(retry_after), RETRY_AFTER_CAP_S)
+    elif not isinstance(error, httpx.TransportError):   # timeouts and dropped connections are retried
+        return None
+    # 1 s, 2 s, 4 s..., spread out so requests that failed together do not all return together.
+    return RETRY_BACKOFF_S * 2 ** attempt * random.uniform(0.5, 1.5)
+
+
 async def ask(client_type: str, project: str, system: str, question: str, temperature: float) -> LLM.SimpleResponse:
-    """One provider call under the concurrency limit, counted in the metrics and saved as a usage record."""
+    """One question under the concurrency limit, with retries. Raises the last error if every attempt fails."""
     queued = time.perf_counter()
-    answer, result, started, latency = None, "ok", None, 0.0
     if client_type == "batch":
         await batch_slots.acquire()
     try:
         async with slots:
-            started = time.perf_counter()
-            metrics.QUEUE_WAIT.labels(client_type).observe(started - queued)
-            metrics.IN_FLIGHT.inc()
-            try:
-                answer = await llm.ask_generic_question(system, question, temperature)
-            except Exception as error:
-                result = type(error).__name__
-                raise
-            finally:
-                metrics.IN_FLIGHT.dec()
-                latency = time.perf_counter() - started
+            metrics.QUEUE_WAIT.labels(client_type).observe(time.perf_counter() - queued)
+            for attempt in range(MAX_RETRIES + 1):
+                try:
+                    return await call(client_type, project, system, question, temperature)
+                except Exception as error:
+                    delay = retry_delay(error, attempt)
+                    if delay is None or attempt == MAX_RETRIES:
+                        raise
+                    metrics.RETRIES.labels(client_type, outcome(error)).inc()
+                    # The slot is kept while waiting, so a provider that is pushing back gets fewer calls.
+                    await asyncio.sleep(delay)
     finally:
         if client_type == "batch":
             batch_slots.release()
-        if started is not None:   # the call was made, so it is counted even if it failed
-            await record(client_type, project, answer, result, latency)
-    return answer
+
+
+async def call(client_type: str, project: str, system: str, question: str, temperature: float) -> LLM.SimpleResponse:
+    """One provider call, counted in the metrics and saved as a usage record whether it works or not."""
+    answer, result, started = None, "cancelled", time.perf_counter()
+    metrics.IN_FLIGHT.inc()
+    try:
+        answer = await llm.ask_generic_question(system, question, temperature)
+        result = "ok"
+        return answer
+    except Exception as error:
+        result = outcome(error)
+        raise
+    finally:
+        metrics.IN_FLIGHT.dec()
+        await record(client_type, project, answer, result, time.perf_counter() - started)
 
 
 async def record(client_type: str, project: str, answer, result: str, latency: float):
@@ -158,8 +205,8 @@ async def chat(request: ChatRequest, authorization: str | None = Header(None)):
         raise HTTPException(400, "no user message")
     try:
         answer = await ask("chat", project_of(authorization), system, question, request.temperature)
-    except httpx.HTTPError as error:
-        raise HTTPException(502, f"provider error: {type(error).__name__}")
+    except Exception as error:   # every attempt failed
+        raise HTTPException(502, f"provider error: {outcome(error)}")
     return {
         "id": f"chatcmpl-{uuid.uuid4().hex}",
         "object": "chat.completion",
@@ -208,7 +255,7 @@ async def run_batch(batch: dict, request: BatchRequest, project: str):
             result |= {"answer": answer.answer, "input_tokens": answer.input_tokens, "output_tokens": answer.output_tokens}
             batch["completed"] += 1
         except Exception as error:  # one failed request must not stop the rest of the batch
-            result["error"] = type(error).__name__
+            result["error"] = outcome(error)
             batch["failed"] += 1
         batch["results"].append(result)
         pending -= 1
