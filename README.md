@@ -72,11 +72,19 @@ Discovery experiments live in `experiments/`; see issue #2 and `AGENTS.md`.
 
 # The LLM service
 
-`service/app.py` is a small OpenAI-compatible API in front of the provider (`/v1/models`, `/v1/chat/completions`). It needs Docker and a filled-in `.env`. The chat UI is Open WebUI, cut down to plain chat with no sign-in; every message is one paid request to the model.
+`service/app.py` is a small API in front of the provider: OpenAI-compatible chat (`/v1/models`, `/v1/chat/completions`) and batches (`/v1/batches`). It needs Docker and a filled-in `.env`. The chat UI is Open WebUI, cut down to plain chat with no sign-in; every message is one paid request to the model.
 
 ```bash
 docker compose up -d --build   # chat UI on http://localhost:3000, LLM service on http://localhost:8000 (API docs at /docs)
 docker compose down
+```
+
+A batch asks each prompt `samples` times and returns at once; poll it for progress and results. Batches share the provider's concurrency limit but leave 8 slots free for chat. They are kept in memory only.
+
+```bash
+curl -s localhost:8000/v1/batches -H 'Content-Type: application/json' \
+  -d '{"prompts": ["What is the best CRM for a small team?"], "samples": 3}'   # returns {"id": ...}
+curl -s localhost:8000/v1/batches/<id>
 ```
 
 # Tests
