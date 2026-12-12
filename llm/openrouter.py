@@ -21,7 +21,8 @@ class OpenRouter(LLM):
         )
 
     def parallelism(self):
-        return 64  # half of the 128 in flight that ran clean (docs/findings.md, H)
+        # Default 64: half of the 128 in flight that ran clean (docs/findings.md, H).
+        return int(os.getenv("OPENROUTER_PARALLELISM", "64"))
 
     async def ask_generic_question(self, system_prompt: str, question: str, temperature: float) -> LLM.SimpleResponse:
         response = await self.__client.post("/chat/completions", json={

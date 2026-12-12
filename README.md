@@ -52,6 +52,7 @@ We're less interested in a "completed checklist" and more interested in what you
    | `OPENROUTER_API_KEY` | yes | none | The key Evertune supplied |
    | `OPENROUTER_MODEL` | no | `anthropic/claude-haiku-4.5` | OpenRouter model ID |
    | `OPENROUTER_BASE_URL` | no | `https://openrouter.ai/api/v1` | API root |
+   | `OPENROUTER_PARALLELISM` | no | `64` | Provider: most requests in flight at once, returned by `parallelism()`. Tested clean up to 128 |
    | `CHAT_RESERVED` | no | `8` | Service: provider slots kept free for chat; batch may use the rest |
    | `MAX_PENDING` | no | `10000` | Service: unfinished batch requests allowed before new batches get HTTP 429 |
 
@@ -100,7 +101,7 @@ Routes:
 | `GET /v1/projects/{id}/usage` | Requests, tokens and computed cost for one project |
 | `GET /metrics` | Prometheus metrics |
 
-Chat and batch share the provider's concurrency limit of 64. Batch may hold at most 56 slots, so 8 are always free for chat. The project is whatever bearer token the caller sends (`default` if none); real auth is out of scope.
+Chat and batch share the provider's concurrency limit (`OPENROUTER_PARALLELISM`, 64). Batch may hold all but `CHAT_RESERVED` (8) of those slots, so by default batch gets 56 and 8 are always free for chat. The project is whatever bearer token the caller sends (`default` if none); real auth is out of scope.
 
 A Postman collection with every route is in [`docs/llm-service.postman_collection.json`](docs/llm-service.postman_collection.json): import it and run the requests top to bottom. The chat and batch requests spend a fraction of a cent each.
 

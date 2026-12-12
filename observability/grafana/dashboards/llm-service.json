@@ -541,7 +541,7 @@
       "id": 12,
       "type": "timeseries",
       "title": "In flight against the limit",
-      "description": "Calls to the provider right now. Batch may use all but 8 slots; chat can use any.",
+      "description": "Calls to the provider right now. Batch may use all but the slots reserved for chat (CHAT_RESERVED); chat can use any.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -573,7 +573,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "llm_parallelism - 8",
+          "expr": "llm_parallelism - llm_chat_reserved",
           "legendFormat": "batch share",
           "instant": false
         }

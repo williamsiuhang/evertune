@@ -51,4 +51,7 @@ async def test_http_error_raises(monkeypatch):
 
 
 def test_parallelism(monkeypatch):
-    assert provider(lambda request: httpx.Response(200, json=ANSWER), monkeypatch).parallelism() == 64
+    llm = provider(lambda request: httpx.Response(200, json=ANSWER), monkeypatch)
+    assert llm.parallelism() == 64
+    monkeypatch.setenv("OPENROUTER_PARALLELISM", "16")
+    assert llm.parallelism() == 16
