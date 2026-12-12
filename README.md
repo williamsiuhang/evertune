@@ -1,5 +1,7 @@
 # Evertune Take-home Exercise: Adding an LLM Provider
 
+> **Submission write-up: [WRITEUP.md](WRITEUP.md).** Setup and commands for what was built are under [Local setup](#local-setup) below.
+
 This repo contains a small sample of our LLM vendor integration. We'd like you to add support for a model accessed through [OpenRouter](https://openrouter.ai/docs/quickstart) and report back on your findings.
 
 # Setup

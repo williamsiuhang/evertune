@@ -572,7 +572,7 @@ The project behind our requests is OpenRouter's, not ours. Its real quota is unk
 - The service is not the bottleneck: a fifth of one core. Memory grew by 62 MB because batch answers are held in memory until read.
 - Cost computed from token prices matched the bill to the cent, so the usage records can stand in for billing.
 
-**What this does not establish.** One five-minute run on a Saturday afternoon, on one shared pool. No errors occurred, so the retry path was not exercised by the real provider (only by the fake one). Nothing here says how the provider behaves at 110 or more in flight through the service, over hours, or on a weekday peak.
+**What this does not establish.** One five-minute run on a Saturday (21:06 UTC), on one shared pool. No errors occurred, so the retry path was not exercised by the real provider (only by the fake one). Nothing here says how the provider behaves at 110 or more in flight through the service, over hours, or on a weekday peak.
 
 **Evidence.** `loadtest/results/batch_run_20261212T210626Z.json` (summary, 5,011 per-call rows, time series). The answer texts are in `batch_answers_20261212T210626Z.jsonl`, not committed. Issue #14.
 

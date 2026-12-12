@@ -1,0 +1,18 @@
+{
+  "What is the best CRM for a small business with five salespeople?": {
+    "HubSpot": 100,
+    "Pipedrive": 100,
+    "Zoho": 100,
+    "Freshsales": 31,
+    "Monday": 20,
+    "Salesforce": 18
+  },
+  "What is the best espresso machine for beginners under $500?": {
+    "Gaggia": 100,
+    "Breville": 98,
+    "Roka": 67,
+    "Mr. Coffee": 20,
+    "Rancilio": 9,
+    "Flair": 9
+  }
+}
