@@ -136,6 +136,17 @@ docker compose up -d llm-service
 
 Settings: `rate_429`, `rate_500`, `rate_hang` (no reply, so the 30 s timeout fires), `latency_s`, `retry_after_s`, `hang_s`.
 
+## Load test
+
+`loadtest/batch_run.py` sends one Evertune-shaped batch (the prompts in `loadtest/prompts.json`, each asked `--samples` times) through the batch route, with a chat request every 30 s alongside. It reads per-call latency, tokens and cost from the usage records and in-flight, CPU and memory from Prometheus, and writes them to `loadtest/results/`. It needs the stack running.
+
+```bash
+.venv/bin/python loadtest/batch_run.py --samples 100            # prints the size and cost, sends nothing
+.venv/bin/python loadtest/batch_run.py --samples 100 --confirm  # 5,000 real requests, about $8
+```
+
+Point the service at the fake provider first to try it for free. Results so far are in `docs/findings.md`.
+
 # Tests
 
 ```bash

@@ -6,3 +6,4 @@ docs
 tests
 **/__pycache__
 observability
+loadtest/results

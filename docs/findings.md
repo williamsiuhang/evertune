@@ -550,6 +550,32 @@ The project behind our requests is OpenRouter's, not ours. Its real quota is unk
 
 **Evidence.** `tests/integration/test_service_with_fake_provider.py`; the README section "Testing against the fake provider" reproduces the run. Issue #13.
 
+### 2026-12-12: 5,000 real requests through the service: no failures, p99 4.6 s, chat unaffected
+
+**What happened.** One batch of 50 prompts × 100 samples went through the service's batch route to Claude Haiku 4.5 on OpenRouter (`loadtest/batch_run.py`): temperature 1.0, default-length answers, limit 64 with 8 slots reserved for chat, so 56 in flight. A short chat request was sent every 30 s alongside. Run at 21:06 UTC.
+
+| Measure | Result |
+| --- | --- |
+| Requests completed | 5,000 of 5,000; no failures, no retries |
+| Time | 337 s; 15 to 16 answers per second in every full minute |
+| Provider latency | p50 3.63 s, p95 4.25 s, p99 4.62 s, max 5.19 s |
+| In flight | 55 to 57 for the whole run |
+| Chat during the batch | 11 of 11 answered; median 0.74 s, slowest 0.86 s |
+| Service process | CPU mean 0.21 of a core, peak 0.31; memory 72 MB rising to 134 MB |
+| Answers | mean 303 output tokens (179 to 417); none hit the 1,024-token limit |
+| Cost | $7.7726 computed from tokens; OpenRouter billed $7.7726 |
+
+**What it means.**
+- The service adds nothing measurable to the provider's numbers: latency matches the bare-client sweep (H: p50 3.67 s, p95 about 4.25 s), and throughput is the in-flight count divided by latency (56 ÷ 3.63 s = 15.4 per second).
+- The design's latency target (p99 under 5 s) held. The throughput target of 30 answers per second needs about 110 in flight; H ran 128 clean, so `OPENROUTER_PARALLELISM=128` is the setting to try, not yet run through the service.
+- Chat priority works with real traffic: chat never waited behind the batch.
+- The service is not the bottleneck: a fifth of one core. Memory grew by 62 MB because batch answers are held in memory until read.
+- Cost computed from token prices matched the bill to the cent, so the usage records can stand in for billing.
+
+**What this does not establish.** One five-minute run on a Saturday afternoon, on one shared pool. No errors occurred, so the retry path was not exercised by the real provider (only by the fake one). Nothing here says how the provider behaves at 110 or more in flight through the service, over hours, or on a weekday peak.
+
+**Evidence.** `loadtest/results/batch_run_20261212T210626Z.json` (summary, 5,011 per-call rows, time series). The answer texts are in `batch_answers_20261212T210626Z.jsonl`, not committed. Issue #14.
+
 ## Before the switch: Vertex AI (superseded)
 
 These entries are from the original version of the exercise, Gemini 2.5 Flash on Vertex AI. No successful request was ever made there.
