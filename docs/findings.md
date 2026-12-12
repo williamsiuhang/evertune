@@ -194,7 +194,7 @@ What this means for the design:
 
 **Key limits.** $50 key limit, $0 used, no reset, not free tier. The key sits in a workspace with a separate $300 budget, presumably shared with other candidates; the $50 key limit is the one that applies. The deprecated `rate_limit` field reports `requests: -1`, which fits the docs' "no platform-level request cap".
 
-**Evidence.** Lookups: `experiments/results/a_smoke_20261212T022325Z.json` (Gemini), `...022327Z.json` (GPT), `...022329Z.json` (Claude). The 3 failed Gemini requests: `...022541Z.json`. Claude 402: `...022804Z.json`. GPT 404: `...022806Z.json`. Claude working: `a_credit_probe_20261212T023328Z.json`.
+**Evidence.** Lookups: `loadtest/discovery/results/a_smoke_20261212T022325Z.json` (Gemini), `...022327Z.json` (GPT), `...022329Z.json` (Claude). The 3 failed Gemini requests: `...022541Z.json`. Claude 402: `...022804Z.json`. GPT 404: `...022806Z.json`. Claude working: `a_credit_probe_20261212T023328Z.json`.
 
 ### 2026-12-12: What OpenRouter's model list says about the three models
 
@@ -242,7 +242,7 @@ What this means:
 - **Answers are long and formatted by default:** about 300 tokens of Markdown with headings, bold text and, in one case, a table. The system prompt asked for a concise answer. Anything that extracts brand names has to cope with Markdown, and a typical request costs about $0.0016, so 1,000 requests cost about $1.60.
 - A request can fail only in the ways already seen (404 guardrail, 402 credits); no empty or partial answer appeared in this small sample. D looks for those on purpose.
 
-**Evidence.** `experiments/results/a_smoke_20261212T023612Z.json`. Issue #2, section A.
+**Evidence.** `loadtest/discovery/results/a_smoke_20261212T023612Z.json`. Issue #2, section A.
 
 ### 2026-12-12: B. Reasoning costs 50 to 80% more and adds about 2 seconds, with no visible benefit
 
@@ -268,7 +268,7 @@ Token counts are means over 20 requests. With 20 requests per setting, p95 is th
 
 **Token accounting decision (proposed).** `completion_tokens` is what is billed, and it is the only figure that matches cost. Returning answer-only tokens as `output_tokens`, as the name suggests, would understate cost by a third or more with reasoning on. Proposal for the design: `output_tokens` = `completion_tokens` (billed), with reasoning tokens available separately. With reasoning off, the recommended default, the two are equal and the question does not arise.
 
-**Brands: no effect that can be told apart from noise.** Brand lists were compared across settings for the 16 prompts that have a brand list (`experiments/brands.json`).
+**Brands: no effect that can be told apart from noise.** Brand lists were compared across settings for the 16 prompts that have a brand list (`loadtest/discovery/brands.json`).
 
 | Pair of settings | Shared brands (Jaccard), 8 recommendation prompts | Same first brand |
 | --- | --- | --- |
@@ -293,7 +293,7 @@ What is already clear: **one answer is a poor sample.** The same question gave a
 
 **What this does not establish.** One run per prompt and setting; 20 prompts of one style; sequential requests at one time of day; brand matching by a hand-built list. Answer quality was not judged, only length and brand lists.
 
-**Evidence.** `experiments/results/b_reasoning_20261212T024151Z.json` (pilot, 4 requests), `b_reasoning_20261212T024820Z.json` (76 requests), `b_param_probe_20261212T024956Z.json` (the two parameter probes). Reproduce the tables with `python experiments/b_analyze.py`. Issue #2, section B.
+**Evidence.** `loadtest/discovery/results/b_reasoning_20261212T024151Z.json` (pilot, 4 requests), `b_reasoning_20261212T024820Z.json` (76 requests), `b_param_probe_20261212T024956Z.json` (the two parameter probes). Reproduce the tables with `python loadtest/discovery/b_analyze.py`. Issue #2, section B.
 
 ### 2026-12-12: C. Temperature 0 repeats one answer exactly; above 0, two answers share about half their brands
 
@@ -341,7 +341,7 @@ None of these were checked against a product catalog. Temperature 0 does not rem
 
 **What this does not establish.** 5 prompts and 8 runs per cell, so the per-prompt percentages are coarse. One session, one provider, one model version. Brand matching by a hand-built list, which misses unlisted brands.
 
-**Evidence.** `experiments/results/c_repeatability_20261212T030055Z.json`. Reproduce with `python experiments/c_analyze.py` and `python experiments/c_analyze.py --brands`. Issue #2, section C.
+**Evidence.** `loadtest/discovery/results/c_repeatability_20261212T030055Z.json`. Reproduce with `python loadtest/discovery/c_analyze.py` and `python loadtest/discovery/c_analyze.py --brands`. Issue #2, section C.
 
 ### 2026-12-12: D. Edge cases: most bad input is rejected fast and free, but several things are changed or ignored silently
 
@@ -403,7 +403,7 @@ None of these were checked against a product catalog. Temperature 0 does not rem
 
 **Not triggered.** An error inside an HTTP 200 body, which OpenRouter's docs describe for failures after generation starts. No way to cause one on demand was found. The provider should still check for it.
 
-**Evidence.** `experiments/results/d_edge_cases_20261212T030541Z.json` (30 cases; the one labeled `no_messages_NOT_TESTED` was mis-sent by a script bug), `d_edge_cases_20261212T030554Z.json` (the empty-messages case, rerun), `d_timeout_20261212T030812Z.json`. Issue #2, section D.
+**Evidence.** `loadtest/discovery/results/d_edge_cases_20261212T030541Z.json` (30 cases; the one labeled `no_messages_NOT_TESTED` was mis-sent by a script bug), `d_edge_cases_20261212T030554Z.json` (the empty-messages case, rerun), `d_timeout_20261212T030812Z.json`. Issue #2, section D.
 
 ### 2026-12-12: E. No rate limit found up to 32 requests per second; latency stayed flat
 
@@ -442,7 +442,7 @@ None of these were checked against a product catalog. Temperature 0 does not rem
 - Because nothing signals a limit in advance (no headers), the provider has to react to 429 and 5xx when they come: bounded retries with backoff, honoring `Retry-After` if present.
 - Phase 3 should push further in three directions: higher rates, windows of a minute or more, and default-length answers.
 
-**Evidence.** `experiments/results/e_rate_probe_20261212T031541Z.json` (840 requests), `e_rate_probe_20261212T031402Z.json` (trial). Research sources: https://docs.cloud.google.com/gemini/platform/models/quotas.md.txt , https://openrouter.ai/docs/api-reference/limits , https://openrouter.ai/docs/api-reference/errors . Issue #2, section E.
+**Evidence.** `loadtest/discovery/results/e_rate_probe_20261212T031541Z.json` (840 requests), `e_rate_probe_20261212T031402Z.json` (trial). Research sources: https://docs.cloud.google.com/gemini/platform/models/quotas.md.txt , https://openrouter.ai/docs/api-reference/limits , https://openrouter.ai/docs/api-reference/errors . Issue #2, section E.
 
 ### 2026-12-12: (From docs) There is no per-key rate limit to find; the limit is a shared pool, and output tokens are the likely constraint
 
@@ -521,7 +521,7 @@ The project behind our requests is OpenRouter's, not ours. Its real quota is unk
 - Failure handling cannot be tested against the real API at these loads, because it does not fail. Retries, backoff and truncation handling need a fake server that injects faults.
 - A 30 s timeout and `max_tokens: 1024` both have 8,000 requests behind them now.
 
-**Evidence.** `experiments/results/h_concurrency_sweep_20261212T170917Z.json` (8,032 requests), `h_answers_20261212T170917Z.jsonl` (answer texts, 11 MB, kept locally and not committed), `h_concurrency_sweep_20261212T165808Z.json` (trial). Script: `experiments/h_concurrency_sweep.py`; its stop rules were checked against a fake server before the run. Issue #2, section H.
+**Evidence.** `loadtest/discovery/results/h_concurrency_sweep_20261212T170917Z.json` (8,032 requests), `h_answers_20261212T170917Z.jsonl` (answer texts, 11 MB, kept locally and not committed), `h_concurrency_sweep_20261212T165808Z.json` (trial). Script: `loadtest/discovery/h_concurrency_sweep.py`; its stop rules were checked against a fake server before the run. Issue #2, section H.
 
 ## Phase 2 log: the service
 
@@ -601,7 +601,7 @@ or your project does not have access to it.
 - Outcome: Evertune moved the exercise to OpenRouter and Gemini 3.8 Flash (see the entry above).
 
 **Evidence.**
-- Saved 404 responses: `experiments/results/a_smoke_20261211T165333Z.json`
+- Saved 404 responses: `loadtest/discovery/results/a_smoke_20261211T165333Z.json`
 - Retirement date: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions and https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-5-flash
 - The region and model probe was an inline script, so its output was not saved. Results: 2.5 Flash 404 in `global` and `us-east4`; 2.5 Flash-Lite 404 in `us-central1`; 3.5 Flash OK in `global`.
 

@@ -2,7 +2,7 @@
 
     .venv/bin/python docs/writeup/make_charts.py
 
-Reads the concurrency sweep (experiments/results/h_*.json) and the load run
+Reads the concurrency sweep (loadtest/discovery/results/h_*.json) and the load run
 through the service (loadtest/results/batch_run_*.json). Brand counts come
 from the load run's answer texts, which are not committed, so they are saved
 to brand_mentions.json and read from there when the texts are missing.
@@ -16,7 +16,7 @@ from plotly.subplots import make_subplots
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
-SWEEP = ROOT / "experiments/results/h_concurrency_sweep_20261212T170917Z.json"
+SWEEP = ROOT / "loadtest/discovery/results/h_concurrency_sweep_20261212T170917Z.json"
 RUN = ROOT / "loadtest/results/batch_run_20261212T210626Z.json"
 ANSWERS = ROOT / "loadtest/results/batch_answers_20261212T210626Z.jsonl"
 

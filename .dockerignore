@@ -1,7 +1,7 @@
 .env
 .venv
 .git
-experiments
+loadtest/discovery
 docs
 tests
 **/__pycache__

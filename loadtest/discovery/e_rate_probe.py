@@ -19,9 +19,9 @@ plain text and max_tokens is 60, so each costs about $0.0003. Rejected
 requests are expected to cost nothing; the summary checks that.
 
 Usage:
-    python experiments/e_rate_probe.py --dry-run          # show the plan; no requests
-    python experiments/e_rate_probe.py                    # up to 840 requests (ask the owner first)
-    python experiments/e_rate_probe.py --rates 2 --window 5   # a small trial
+    python loadtest/discovery/e_rate_probe.py --dry-run          # show the plan; no requests
+    python loadtest/discovery/e_rate_probe.py                    # up to 840 requests (ask the owner first)
+    python loadtest/discovery/e_rate_probe.py --rates 2 --window 5   # a small trial
 """
 
 import argparse

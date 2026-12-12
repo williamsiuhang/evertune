@@ -6,10 +6,10 @@ error body, finish reason, token counts and cost. One request per case,
 sent one at a time, reasoning off unless the case says otherwise.
 
 Usage:
-    python experiments/d_edge_cases.py --dry-run     # list the cases; no requests
-    python experiments/d_edge_cases.py               # all cases (ask the owner first)
-    python experiments/d_edge_cases.py --only seed   # cases whose name contains "seed"
-    python experiments/d_edge_cases.py --timeout-case  # the client-timeout billing check (slow: polls the key)
+    python loadtest/discovery/d_edge_cases.py --dry-run     # list the cases; no requests
+    python loadtest/discovery/d_edge_cases.py               # all cases (ask the owner first)
+    python loadtest/discovery/d_edge_cases.py --only seed   # cases whose name contains "seed"
+    python loadtest/discovery/d_edge_cases.py --timeout-case  # the client-timeout billing check (slow: polls the key)
 
 The oversized-prompt case is expected to be rejected for free. If the API
 accepted it instead, it would cost about $0.25, the only case that could

@@ -1,6 +1,6 @@
 """Shared helpers for phase 0 discovery experiments (issue #2).
 
-Throwaway code: nothing outside `experiments/` may import this module
+Throwaway code: nothing outside `loadtest/discovery/` may import this module
 (see AGENTS.md, "Discovery rules"). It only exists so each experiment
 script reads settings, calls OpenRouter, loads prompts and records
 results the same way, which keeps runs comparable.
@@ -33,7 +33,7 @@ from pathlib import Path
 import httpx
 
 EXPERIMENTS_DIR = Path(__file__).resolve().parent
-REPO_ROOT = EXPERIMENTS_DIR.parent
+REPO_ROOT = EXPERIMENTS_DIR.parent.parent
 RESULTS_DIR = EXPERIMENTS_DIR / "results"
 PROMPTS_FILE = EXPERIMENTS_DIR / "prompts.json"
 
@@ -210,7 +210,7 @@ def run_metadata(settings: Settings, experiment: str, params: dict) -> dict:
 
 
 def save_results(experiment: str, payload: dict) -> Path:
-    """Write one run's results to experiments/results/<experiment>_<UTC time>.json."""
+    """Write one run's results to loadtest/discovery/results/<experiment>_<UTC time>.json."""
     RESULTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = RESULTS_DIR / f"{experiment}_{stamp}.json"

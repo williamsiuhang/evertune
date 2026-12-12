@@ -34,14 +34,14 @@ The work runs in four phases. The tracker issue shows which phase is current.
 
 Discovery runs before the design exists, so it is exempt from the design-first rule (section 1) and the test-driven rule (section 3). Everything else still applies.
 
-- **Code location:** quick scripts go in `experiments/`, one file or folder per experiment, named after its section in the discovery issue (`experiments/b_thinking_budget.py`). Experiment code is throwaway: never import it from `llm/`, `tests/` or `loadtest/`. If something in it proves useful, rebuild it properly in phase 2.
+- **Code location:** quick scripts go in `loadtest/discovery/`, one file or folder per experiment, named after its section in the discovery issue (`loadtest/discovery/b_thinking_budget.py`). Experiment code is throwaway: never import it from `llm/`, `service/`, `tests/` or the rest of `loadtest/`. If something in it proves useful, rebuild it properly in phase 2.
 - **Experiments live in one discovery issue** ([#2](https://github.com/williamsiuhang/evertune/issues/2)), labeled `experiment`, with one section per experiment. Open a separate issue only for an experiment too large to share it. Each section contains:
   - **Question**: what we want to learn, in one sentence.
   - **Method**: the prompts, parameters, sample sizes and concurrency.
   - **Budget**: the number of requests and a rough cost.
   - **Result**: a comment of a few bullets, headed with the experiment's name: the headline numbers and the decision they lead to. The full tables go in `docs/findings.md`.
 - **Ask before you run it.** Every experiment calls the real OpenRouter API and spends from the allowance (section 6). Before running, state the budget from the issue and wait for the owner's go-ahead.
-- **Keep results reproducible.** Record the model ID, the upstream provider OpenRouter routed to, the parameters, and the date and time of each run. Write raw results to `experiments/results/`, and summarize them in `docs/findings.md`.
+- **Keep results reproducible.** Record the model ID, the upstream provider OpenRouter routed to, the parameters, and the date and time of each run. Write raw results to `loadtest/discovery/results/`, and summarize them in `docs/findings.md`.
 - **Use small runs.** Discovery answers questions; it does not prove scale. A few hundred requests in total across all experiments is the target. Scale belongs to phase 3.
 
 ## 1. The design comes first
@@ -124,8 +124,8 @@ tests/
   unit/          # fast, no network; OpenRouter is faked or mocked
   integration/   # several real components together; OpenRouter still faked
   live/          # calls the real OpenRouter API: spends the allowance
-loadtest/        # load-test harness and scenarios (not part of pytest runs)
-experiments/     # phase 0 discovery scripts (throwaway, untested by design)
+loadtest/        # fake provider, load-test harness and scenarios (not part of pytest runs)
+  discovery/     # phase 0 discovery scripts (throwaway, untested by design)
 ```
 
 - Use `pytest` with `pytest-asyncio`; providers are async.

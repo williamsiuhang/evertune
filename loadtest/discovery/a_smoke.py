@@ -10,9 +10,9 @@ without paying for more requests:
    or token limit set), so we see what the model does out of the box.
 
 Usage:
-    python experiments/a_smoke.py --dry-run     # show the plan; no network at all
-    python experiments/a_smoke.py --info-only   # steps 1 and 2 only; costs nothing
-    python experiments/a_smoke.py               # all steps: 3 paid requests (ask the owner first)
+    python loadtest/discovery/a_smoke.py --dry-run     # show the plan; no network at all
+    python loadtest/discovery/a_smoke.py --info-only   # steps 1 and 2 only; costs nothing
+    python loadtest/discovery/a_smoke.py               # all steps: 3 paid requests (ask the owner first)
 """
 
 import argparse

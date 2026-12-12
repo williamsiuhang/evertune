@@ -226,7 +226,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 # Answer texts from the concurrency sweep: large, kept locally
-experiments/results/h_answers_*.jsonl
+loadtest/discovery/results/h_answers_*.jsonl
 
 # Load-run answer texts are large; the summary and per-call rows are committed instead.
 loadtest/results/batch_answers_*.jsonl

@@ -165,8 +165,8 @@ set -a; source .env; set +a; .venv/bin/python -m pytest -m live tests/live   # o
 .venv/bin/python docs/writeup/make_charts.py
 ```
 
-**Discovery experiments.** The scripts in `experiments/` measured the model before the service existed; their results are in `docs/findings.md`. To check the key and the model's price with two free requests:
+**Discovery experiments.** The scripts in `loadtest/discovery/` measured the model before the service existed; their results are in `docs/findings.md`. To check the key and the model's price with two free requests:
 
 ```bash
-.venv/bin/python experiments/a_smoke.py --info-only
+.venv/bin/python loadtest/discovery/a_smoke.py --info-only
 ```

@@ -1,17 +1,17 @@
 """Analyze experiment B's saved runs (issue #2, section B). Sends no requests.
 
-Reads every experiments/results/b_reasoning_*.json, so a pilot run and the
+Reads every loadtest/discovery/results/b_reasoning_*.json, so a pilot run and the
 main run are combined. Prints, per reasoning setting: latency, token counts
 and cost; then how the brands mentioned change between settings.
 
 Brand detection is a plain case-sensitive search for the names listed in
-experiments/brands.json, which were collected by hand from these answers.
+loadtest/discovery/brands.json, which were collected by hand from these answers.
 It is good enough to compare settings with each other; it is not a general
 brand extractor, and it misses any brand not in the list.
 
 Usage:
-    python experiments/b_analyze.py
-    python experiments/b_analyze.py --candidates   # list capitalized names per prompt, to help build brands.json
+    python loadtest/discovery/b_analyze.py
+    python loadtest/discovery/b_analyze.py --candidates   # list capitalized names per prompt, to help build brands.json
 """
 
 import argparse

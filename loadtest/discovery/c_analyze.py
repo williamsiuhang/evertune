@@ -6,12 +6,12 @@ For each temperature, over the repeats of each prompt:
 - how often the most common first-mentioned brand comes first
 - the spread in answer length
 
-Brand detection uses experiments/brands.json, as in b_analyze.py, with the
+Brand detection uses loadtest/discovery/brands.json, as in b_analyze.py, with the
 same limits: a hand-built list, good for comparing runs with each other.
 
 Usage:
-    python experiments/c_analyze.py
-    python experiments/c_analyze.py --brands   # per-prompt table of how many runs mention each brand
+    python loadtest/discovery/c_analyze.py
+    python loadtest/discovery/c_analyze.py --brands   # per-prompt table of how many runs mention each brand
 """
 
 import argparse

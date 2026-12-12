@@ -31,9 +31,9 @@ Stop rules, enforced in code:
 The soak runs only at a parallelism the sweep showed to be clean.
 
 Usage:
-    python experiments/h_concurrency_sweep.py --dry-run                              # plan and cost; no requests
-    python experiments/h_concurrency_sweep.py --steps 4 --step-seconds 10 --no-soak  # tiny trial, about $0.02
-    caffeinate -i python experiments/h_concurrency_sweep.py                          # full run (ask the owner first)
+    python loadtest/discovery/h_concurrency_sweep.py --dry-run                              # plan and cost; no requests
+    python loadtest/discovery/h_concurrency_sweep.py --steps 4 --step-seconds 10 --no-soak  # tiny trial, about $0.02
+    caffeinate -i python loadtest/discovery/h_concurrency_sweep.py                          # full run (ask the owner first)
 """
 
 import argparse

@@ -19,11 +19,11 @@ for prompt 1, then all four for prompt 2, ...), so a slow minute at the
 provider affects every setting equally instead of one.
 
 Usage:
-    python experiments/b_reasoning.py --dry-run           # show the plan; no requests
-    python experiments/b_reasoning.py --count 1           # pilot: first prompt only (4 requests)
-    python experiments/b_reasoning.py --start 1           # the other 19 prompts (76 requests)
+    python loadtest/discovery/b_reasoning.py --dry-run           # show the plan; no requests
+    python loadtest/discovery/b_reasoning.py --count 1           # pilot: first prompt only (4 requests)
+    python loadtest/discovery/b_reasoning.py --start 1           # the other 19 prompts (76 requests)
 
-Analyze the saved runs with experiments/b_analyze.py.
+Analyze the saved runs with loadtest/discovery/b_analyze.py.
 """
 
 import argparse

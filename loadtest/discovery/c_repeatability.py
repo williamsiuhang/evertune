@@ -9,10 +9,10 @@ temperature, then run 2, ...), so repeats of the same request are spread
 over the whole run and not sent back to back.
 
 Usage:
-    python experiments/c_repeatability.py --dry-run   # show the plan; no requests
-    python experiments/c_repeatability.py             # 120 requests (ask the owner first)
+    python loadtest/discovery/c_repeatability.py --dry-run   # show the plan; no requests
+    python loadtest/discovery/c_repeatability.py             # 120 requests (ask the owner first)
 
-Analyze the saved runs with experiments/c_analyze.py.
+Analyze the saved runs with loadtest/discovery/c_analyze.py.
 """
 
 import argparse
