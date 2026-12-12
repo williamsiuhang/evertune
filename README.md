@@ -72,10 +72,10 @@ Discovery experiments live in `experiments/`; see issue #2 and `AGENTS.md`.
 
 # The LLM service
 
-`service/app.py` is a small OpenAI-compatible API in front of the provider (`/v1/models`, `/v1/chat/completions`). It needs Docker and a filled-in `.env`.
+`service/app.py` is a small OpenAI-compatible API in front of the provider (`/v1/models`, `/v1/chat/completions`). It needs Docker and a filled-in `.env`. The chat UI is Open WebUI, cut down to plain chat with no sign-in; every message is one paid request to the model.
 
 ```bash
-docker compose up -d --build   # LLM service on http://localhost:8000 (API docs at /docs)
+docker compose up -d --build   # chat UI on http://localhost:3000, LLM service on http://localhost:8000 (API docs at /docs)
 docker compose down
 ```
 

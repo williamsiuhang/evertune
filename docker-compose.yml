@@ -1,4 +1,5 @@
 # Local demo stack. Every container is reachable on a localhost port.
+#   Chat UI      http://localhost:3000  (Open WebUI)
 #   LLM service  http://localhost:8000  (API docs at /docs)
 services:
   llm-service:
@@ -6,3 +7,62 @@ services:
     env_file: .env   # OPENROUTER_API_KEY and friends; never committed
     ports:
       - "8000:8000"
+
+  # The chat client from the design, cut down to plain chat. The volume keeps
+  # chats and the dismissed "What's new" popup across restarts.
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main-slim
+    depends_on:
+      - llm-service
+    ports:
+      - "3000:8080"
+    volumes:
+      - open-webui:/app/backend/data
+    environment:
+      WEBUI_NAME: "LLM service demo"
+      WEBUI_AUTH: "False"                  # single user, no sign-in page
+      ENABLE_PERSISTENT_CONFIG: "False"    # these settings always win over saved ones
+      # The only model source is our service.
+      OPENAI_API_BASE_URL: "http://llm-service:8000/v1"
+      OPENAI_API_KEY: "unused"             # the service has no auth (out of scope)
+      ENABLE_OLLAMA_API: "False"
+      DEFAULT_MODELS: "anthropic/claude-haiku-4.5"
+      # No background model calls: each would be an extra paid request per message.
+      ENABLE_TITLE_GENERATION: "False"
+      ENABLE_TAGS_GENERATION: "False"
+      ENABLE_FOLLOW_UP_GENERATION: "False"
+      ENABLE_AUTOCOMPLETE_GENERATION: "False"
+      ENABLE_SEARCH_QUERY_GENERATION: "False"
+      ENABLE_RETRIEVAL_QUERY_GENERATION: "False"
+      ENABLE_MEMORIES: "False"
+      ENABLE_MEMORY_BACKGROUND_REVIEW: "False"
+      ENABLE_CONTEXT_COMPACTION: "False"
+      # Features the demo does not need.
+      ENABLE_WEB_SEARCH: "False"
+      ENABLE_IMAGE_GENERATION: "False"
+      ENABLE_CODE_INTERPRETER: "False"
+      ENABLE_CODE_EXECUTION: "False"
+      ENABLE_COMMUNITY_SHARING: "False"
+      ENABLE_MESSAGE_RATING: "False"
+      ENABLE_CHANNELS: "False"
+      ENABLE_NOTES: "False"
+      ENABLE_CALENDAR: "False"
+      ENABLE_AUTOMATIONS: "False"
+      ENABLE_APPS: "False"
+      ENABLE_TEAMS: "False"
+      ENABLE_TASKS: "False"
+      ENABLE_SUBAGENTS: "False"
+      ENABLE_FOLDERS: "False"
+      ENABLE_COMMENTS: "False"
+      ENABLE_NOTIFICATIONS: "False"
+      ENABLE_USER_STATUS: "False"
+      ENABLE_VIDEO_GENERATION: "False"
+      ENABLE_SIGNUP: "False"
+      DEFAULT_PROMPT_SUGGESTIONS: "[]"
+      # No calls home: no model downloads, no update check.
+      OFFLINE_MODE: "True"
+      ENABLE_VERSION_UPDATE_CHECK: "False"
+      BYPASS_EMBEDDING_AND_RETRIEVAL: "True"
+
+volumes:
+  open-webui:
