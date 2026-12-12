@@ -1,54 +1,20 @@
-# Setup, running and testing
+# Getting started
 
-How to run what was built for this exercise. The results are in [WRITEUP.md](WRITEUP.md); the exercise itself is in [README.md](README.md).
+How to run what was built for this exercise: an OpenRouter provider for Claude Haiku 4.5 and a small LLM service around it. The exercise itself is in [README.md](README.md).
 
-## Local setup
+> [!IMPORTANT]
+> The results are in **[WRITEUP.md](WRITEUP.md)**: how the integration behaves under load, the model's quirks, the decisions made and what is left to do. Read it alongside this page.
 
-1. Create a virtual environment and install the pinned dependencies:
+## 1. Start the stack
 
-   ```bash
-   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-   ```
+Everything runs in Docker. You need Docker and the OpenRouter key.
 
-2. Copy `.env.example` to `.env` and paste the supplied key after `OPENROUTER_API_KEY=`. `.env` is gitignored; never commit it.
-
-   | Variable | Required | Default | Meaning |
-   | --- | --- | --- | --- |
-   | `OPENROUTER_API_KEY` | yes | none | The key Evertune supplied |
-   | `OPENROUTER_MODEL` | no | `anthropic/claude-haiku-4.5` | OpenRouter model ID |
-   | `OPENROUTER_BASE_URL` | no | `https://openrouter.ai/api/v1` | API root |
-   | `OPENROUTER_PARALLELISM` | no | `64` | Provider: most requests in flight at once, returned by `parallelism()`. Tested clean up to 128 |
-   | `CHAT_RESERVED` | no | `8` | Service: provider slots kept free for chat; batch may use the rest |
-   | `MAX_PENDING` | no | `10000` | Service: unfinished batch requests allowed before new batches get HTTP 429 |
-   | `MAX_RETRIES` | no | `2` | Service: extra attempts after a provider call fails with a 429, a 5xx or a timeout |
-   | `RETRY_BACKOFF_S` | no | `1` | Service: seconds before the first retry; each further wait doubles |
-
-   `DATABASE_URL` is set in `docker-compose.yml`, because it points at the Postgres container.
-3. Check the setup without sending any requests:
-
-   ```bash
-   .venv/bin/python experiments/a_smoke.py --dry-run
-   ```
-
-4. Check the key and the model's price. This sends two requests that cost nothing:
-
-   ```bash
-   .venv/bin/python experiments/a_smoke.py --info-only
-   ```
-
-Discovery experiments live in `experiments/`; see issue #2 and `AGENTS.md`.
-
-## The OpenRouter provider
-
-`llm/openrouter.py` implements the `LLM` interface with one HTTP call per question, like the Together provider. It reads `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` and `OPENROUTER_BASE_URL` from the environment (not from `.env`).
-
-## The LLM service and demo stack
-
-`service/app.py` is a small API in front of the provider: OpenAI-compatible chat, batches, usage and metrics. `docker compose` runs it with everything around it. It needs Docker and a filled-in `.env`.
+```bash
+cp .env.example .env         # then paste the key after OPENROUTER_API_KEY=
+```
 
 ```bash
 docker compose up -d --build
-docker compose down          # add -v to also delete the stored chats and usage records
 ```
 
 | What | Where | Notes |
@@ -60,7 +26,53 @@ docker compose down          # add -v to also delete the stored chats and usage 
 | Fake provider | http://localhost:8001 | Stands in for OpenRouter and fails on purpose; settings at `/faults` |
 | Postgres | `localhost:5433` | Database, user and password are all `llm`; table `usage_records` |
 
-Routes:
+```bash
+docker compose down          # add -v to also delete the stored chats and usage records
+```
+
+`.env` is gitignored; never commit it.
+
+## 2. Try the API with Postman
+
+Import [`docs/llm-service.postman_collection.json`](docs/llm-service.postman_collection.json) into Postman and run the requests top to bottom. Every request checks its own response, and "Create batch" saves the batch ID for "Get batch".
+
+| Folder | Requests | Cost |
+| --- | --- | --- |
+| Chat | List models, a chat completion, a bad request (400) | A fraction of a cent |
+| Batch | Create a batch, poll it, a bad request (400), an unknown batch (404) | A fraction of a cent |
+| Usage and metrics | Usage and cost for the project, Prometheus metrics | Free |
+| Fake provider (fault injection) | Show, set and reset the injected faults | Free |
+
+The collection's variables are `baseUrl` (`http://localhost:8000`), `fakeUrl` (`http://localhost:8001`) and `project` (`postman-demo`), which is sent as the bearer token and names the project in the usage records.
+
+The same batch flow with `curl`:
+
+```bash
+curl -s localhost:8000/v1/batches -H 'Authorization: Bearer acme' -H 'Content-Type: application/json' \
+  -d '{"prompts": ["What is the best CRM for a small team?"], "samples": 3}'   # returns {"id": ...}
+curl -s localhost:8000/v1/batches/<id>
+curl -s localhost:8000/v1/projects/acme/usage
+```
+
+## 3. Read the write-up
+
+[WRITEUP.md](WRITEUP.md) is the other half of this submission. It is short, and mostly tables and charts:
+
+| Section | What it answers |
+| --- | --- |
+| What was built | The design diagram, and which file holds each part |
+| Behavior under load | 5,000 real requests through this stack: failures, latency, throughput, cost |
+| Model quirks and failure modes | What Claude Haiku 4.5 and OpenRouter do that a caller must know |
+| Failure handling | Retries, measured against the fake provider |
+| Decisions and tradeoffs | What was chosen, why, and what it costs |
+| What the experiments do and don't establish | The limits of the evidence |
+| Next steps for production | What to build next |
+
+The evidence behind each number is in [`docs/findings.md`](docs/findings.md).
+
+## Reference
+
+### Routes
 
 | Route | What it does |
 | --- | --- |
@@ -73,14 +85,32 @@ Chat and batch share the provider's concurrency limit (`OPENROUTER_PARALLELISM`,
 
 **Errors.** A provider call that fails with a 429, a 5xx, a timeout or a dropped connection is tried again up to `MAX_RETRIES` times, waiting about 1 s and then 2 s, or as long as a 429's `Retry-After` says. Errors a retry cannot fix (400, 401, 402, 403, 404) fail at once. When every attempt fails, chat returns HTTP 502 and a batch marks that one request as failed. Each attempt is one usage record.
 
-A Postman collection with every route is in [`docs/llm-service.postman_collection.json`](docs/llm-service.postman_collection.json): import it and run the requests top to bottom. The chat and batch requests spend a fraction of a cent each.
+### Configuration
 
-```bash
-curl -s localhost:8000/v1/batches -H 'Authorization: Bearer acme' -H 'Content-Type: application/json' \
-  -d '{"prompts": ["What is the best CRM for a small team?"], "samples": 3}'   # returns {"id": ...}
-curl -s localhost:8000/v1/batches/<id>
-curl -s localhost:8000/v1/projects/acme/usage
-```
+All settings are environment variables in `.env`. Only the key is required.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `OPENROUTER_API_KEY` | none (required) | The key Evertune supplied |
+| `OPENROUTER_MODEL` | `anthropic/claude-haiku-4.5` | OpenRouter model ID |
+| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | API root |
+| `OPENROUTER_PARALLELISM` | `64` | Provider: most requests in flight at once, returned by `parallelism()`. Tested clean up to 128 |
+| `CHAT_RESERVED` | `8` | Service: provider slots kept free for chat; batch may use the rest |
+| `MAX_PENDING` | `10000` | Service: unfinished batch requests allowed before new batches get HTTP 429 |
+| `MAX_RETRIES` | `2` | Service: extra attempts after a provider call fails with a 429, a 5xx or a timeout |
+| `RETRY_BACKOFF_S` | `1` | Service: seconds before the first retry; each further wait doubles |
+
+`DATABASE_URL` is set in `docker-compose.yml`, because it points at the Postgres container.
+
+### Where the code is
+
+| Part | File |
+| --- | --- |
+| Provider: the `LLM` interface, one HTTP call per question, like the Together provider | [`llm/openrouter.py`](llm/openrouter.py) |
+| Service: routes, concurrency limit, retries | [`service/app.py`](service/app.py) |
+| Usage records and cost | [`service/usage.py`](service/usage.py) |
+| Metrics, Prometheus and Grafana setup | [`service/metrics.py`](service/metrics.py), [`observability/`](observability/) |
+| Fake provider and load test | [`loadtest/`](loadtest/) |
 
 ### Testing against the fake provider
 
@@ -101,20 +131,42 @@ docker compose up -d llm-service
 
 Settings: `rate_429`, `rate_500`, `rate_hang` (no reply, so the 30 s timeout fires), `latency_s`, `retry_after_s`, `hang_s`.
 
-### Load test
+## Tests, load test and experiments
 
-`loadtest/batch_run.py` sends one Evertune-shaped batch (the prompts in `loadtest/prompts.json`, each asked `--samples` times) through the batch route, with a chat request every 30 s alongside. It reads per-call latency, tokens and cost from the usage records and in-flight, CPU and memory from Prometheus, and writes them to `loadtest/results/`. It needs the stack running.
+These run on your machine, outside Docker, and need a Python environment. The stack above does not.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
+**Tests.** The offline suite uses no network and costs nothing.
+
+```bash
+.venv/bin/python -m pytest
+```
+
+```bash
+set -a; source .env; set +a; .venv/bin/python -m pytest -m live tests/live   # one real request, about $0.002
+```
+
+**Load test.** `loadtest/batch_run.py` sends one Evertune-shaped batch (the prompts in `loadtest/prompts.json`, each asked `--samples` times) through the batch route, with a chat request every 30 s alongside. It needs the stack running, and writes latency, tokens, cost, in-flight, CPU and memory to `loadtest/results/`. Point the service at the fake provider first to try it for free.
 
 ```bash
 .venv/bin/python loadtest/batch_run.py --samples 100            # prints the size and cost, sends nothing
+```
+
+```bash
 .venv/bin/python loadtest/batch_run.py --samples 100 --confirm  # 5,000 real requests, about $8
 ```
 
-Point the service at the fake provider first to try it for free. Results so far are in `docs/findings.md`.
-
-## Tests
+**Charts.** Redraws the write-up's charts from the saved results. It needs Google Chrome.
 
 ```bash
-.venv/bin/python -m pytest                      # offline suite: no network, no cost
-set -a; source .env; set +a; .venv/bin/python -m pytest -m live tests/live   # one real request, about $0.002
+.venv/bin/python docs/writeup/make_charts.py
+```
+
+**Discovery experiments.** The scripts in `experiments/` measured the model before the service existed; their results are in `docs/findings.md`. To check the key and the model's price with two free requests:
+
+```bash
+.venv/bin/python experiments/a_smoke.py --info-only
 ```
