@@ -386,7 +386,7 @@
     },
     {
       "name": "Fake provider (fault injection)",
-      "description": "Free. Only has an effect while the service is pointed at the fake provider; see the README.",
+      "description": "Free. Only has an effect while the service is pointed at the fake provider; see CONTRIBUTING.md.",
       "item": [
         {
           "name": "Show faults and counts",

@@ -147,8 +147,8 @@ Write documentation for a future maintainer who was not in the room.
 - **Docstrings on public classes and functions:** purpose, arguments, return value, raised errors, and any behavior a caller could trip on, such as retries, timeouts or empty responses.
 - **Comments explain *why*, not *what*.** Comment non-obvious choices such as retry or backoff values, concurrency limits, rate-limit assumptions and model quirks. Link the issue or finding that justifies each one, for example `# see #14`.
 - **Name the source of every magic number.** Examples: concurrency limits, timeouts, token budgets. Use a named constant and give the load-test result or doc it came from.
-- **Do not leave stale docs.** When you change behavior, update the docstrings, this file, and the README in the same change.
-- **README** covers setup (API key, env vars), how to run the tests, and how to run the load tests.
+- **Do not leave stale docs.** When you change behavior, update the docstrings, this file, and `CONTRIBUTING.md` in the same change. `README.md` is Evertune's original text: leave it unchanged.
+- **`CONTRIBUTING.md`** covers setup (API key, env vars), how to run the tests, and how to run the load tests.
 
 ## 5. Findings log (`docs/findings.md`)
 
@@ -175,5 +175,5 @@ Entry format: date, a short title, what happened, the evidence (numbers, logs, a
 
 - Authenticate with the supplied key in the `OPENROUTER_API_KEY` environment variable, sent as a Bearer token to `https://openrouter.ai/api/v1`. Never put the key in source control, logs, saved results, or the submission. Never commit `.env` files.
 - Use synthetic or public inputs only: no confidential or customer data.
-- Configuration (model ID, base URL) comes from environment variables. List each one in the README.
+- Configuration (model ID, base URL) comes from environment variables. List each one in `CONTRIBUTING.md`.
 - Python dependencies go in `requirements.txt` with pinned versions.

@@ -8,7 +8,7 @@
 | **Limits of this** | Every result is a floor measured on one day, on one take-home key. No ceiling was found |
 | **Spend** | $21.21 of the $50 allowance |
 
-Detail and evidence for every number: [`docs/findings.md`](docs/findings.md). Setup and commands: [`README.md`](README.md).
+Detail and evidence for every number: [`docs/findings.md`](docs/findings.md). Setup and commands: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## What was built
 

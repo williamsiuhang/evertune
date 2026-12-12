@@ -3,7 +3,7 @@
 #   LLM service  http://localhost:8000  (API docs at /docs, metrics at /metrics)
 #   Grafana      http://localhost:3001  (dashboard "LLM service", no sign-in)
 #   Prometheus   http://localhost:9090
-#   Fake provider localhost:8001        (returns 429s, 500s and timeouts on purpose; see the README)
+#   Fake provider localhost:8001        (returns 429s, 500s and timeouts on purpose; see CONTRIBUTING.md)
 #   Postgres     localhost:5433         (database, user and password are all "llm")
 services:
   llm-service:

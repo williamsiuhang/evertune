@@ -5,7 +5,7 @@ Throwaway code: nothing outside `experiments/` may import this module
 script reads settings, calls OpenRouter, loads prompts and records
 results the same way, which keeps runs comparable.
 
-Configuration comes from environment variables (documented in README.md).
+Configuration comes from environment variables (documented in CONTRIBUTING.md).
 A `.env` file in the repo root is read too; the shell takes priority.
 
     OPENROUTER_API_KEY   the key Evertune supplied (required for real calls)
@@ -83,7 +83,7 @@ def load_settings(require_key: bool = True) -> Settings:
     _load_dotenv()
     api_key = os.environ.get("OPENROUTER_API_KEY", "")
     if require_key and not api_key:
-        sys.exit("OPENROUTER_API_KEY is not set. Put it in .env (see .env.example and README.md).")
+        sys.exit("OPENROUTER_API_KEY is not set. Put it in .env (see .env.example and CONTRIBUTING.md).")
     return Settings(
         model=os.environ.get("OPENROUTER_MODEL") or DEFAULT_MODEL,
         base_url=(os.environ.get("OPENROUTER_BASE_URL") or DEFAULT_BASE_URL).rstrip("/"),
