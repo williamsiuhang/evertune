@@ -85,7 +85,7 @@ docker compose down          # add -v to also delete the stored chats and usage 
 | LLM service | http://localhost:8000 | API docs at `/docs`, metrics at `/metrics` |
 | Grafana | http://localhost:3001 | Dashboard "LLM service", no sign-in |
 | Prometheus | http://localhost:9090 | Scrapes the service every 5 s |
-| Postgres | `localhost:5432` | Database, user and password are all `llm`; table `usage_records` |
+| Postgres | `localhost:5433` | Database, user and password are all `llm`; table `usage_records` |
 
 Routes:
 

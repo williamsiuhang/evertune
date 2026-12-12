@@ -3,7 +3,7 @@
 #   LLM service  http://localhost:8000  (API docs at /docs, metrics at /metrics)
 #   Grafana      http://localhost:3001  (dashboard "LLM service", no sign-in)
 #   Prometheus   http://localhost:9090
-#   Postgres     localhost:5432         (database, user and password are all "llm")
+#   Postgres     localhost:5433         (database, user and password are all "llm")
 services:
   llm-service:
     build: .
@@ -24,7 +24,7 @@ services:
       POSTGRES_PASSWORD: llm
       POSTGRES_DB: llm
     ports:
-      - "5432:5432"
+      - "5433:5432"   # 5433 on the host: a Postgres installed on the Mac often holds 5432
     volumes:
       - postgres:/var/lib/postgresql/data
     healthcheck:
