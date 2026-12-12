@@ -1,0 +1,47 @@
+{
+  "description": "Shared discovery workload (issue #2, experiment A). Short consumer questions where brands come up in the answer, shaped like what Evertune sends to LLMs. The system prompt is deliberately plain, to mimic a general-purpose assistant answering a consumer.",
+  "system_prompt": "You are a helpful assistant. Answer the user's question clearly and concisely.",
+  "categories": {
+    "recommendation": "\"Best X for Y\" questions: the model has to pick and rank brands.",
+    "comparison": "Brand A vs. brand B: the model has to weigh named brands against each other.",
+    "brand_fact": "Factual questions about one brand: tests knowledge and invites hedging.",
+    "category_open": "Open-ended category questions: brands may or may not come up, which is itself a signal."
+  },
+  "prompts": [
+    {"id": "rec-01", "category": "recommendation", "question": "What is the best CRM for a small business with five salespeople?"},
+    {"id": "rec-02", "category": "recommendation", "question": "What are the best running shoes for someone training for their first marathon?"},
+    {"id": "rec-03", "category": "recommendation", "question": "Which credit card is best for someone who travels internationally a few times a year?"},
+    {"id": "rec-04", "category": "recommendation", "question": "What's the best project management tool for a remote software team?"},
+    {"id": "rec-05", "category": "recommendation", "question": "What is the best espresso machine for beginners under $500?"},
+    {"id": "rec-06", "category": "recommendation", "question": "Which password manager should a family of four use?"},
+    {"id": "rec-07", "category": "recommendation", "question": "What's the best laptop for a college student studying computer science?"},
+    {"id": "rec-08", "category": "recommendation", "question": "Which meal kit delivery service is best for a vegetarian couple?"},
+
+    {"id": "cmp-01", "category": "comparison", "question": "Salesforce or HubSpot: which is better for a growing startup?"},
+    {"id": "cmp-02", "category": "comparison", "question": "Should I buy a Tesla Model 3 or a Hyundai Ioniq 6?"},
+    {"id": "cmp-03", "category": "comparison", "question": "Is Notion or Confluence better for company documentation?"},
+    {"id": "cmp-04", "category": "comparison", "question": "Delta or United: which airline is better for frequent business travel in the US?"},
+    {"id": "cmp-05", "category": "comparison", "question": "AWS vs. Google Cloud vs. Azure: which should a small SaaS company choose?"},
+    {"id": "cmp-06", "category": "comparison", "question": "Casper or Purple: which mattress is better for back pain?"},
+    {"id": "cmp-07", "category": "comparison", "question": "iPhone or Pixel: which has the better camera for low-light photos?"},
+    {"id": "cmp-08", "category": "comparison", "question": "Should I open a savings account with Ally or Marcus?"},
+
+    {"id": "fact-01", "category": "brand_fact", "question": "What is Patagonia known for as a company?"},
+    {"id": "fact-02", "category": "brand_fact", "question": "Is Allbirds a sustainable shoe brand?"},
+    {"id": "fact-03", "category": "brand_fact", "question": "What does Stripe do, and who uses it?"},
+    {"id": "fact-04", "category": "brand_fact", "question": "Is Costco's Kirkland Signature brand good quality?"},
+    {"id": "fact-05", "category": "brand_fact", "question": "What are the main complaints people have about Comcast Xfinity?"},
+    {"id": "fact-06", "category": "brand_fact", "question": "Is Warby Parker a good place to buy prescription glasses?"},
+    {"id": "fact-07", "category": "brand_fact", "question": "What makes Trader Joe's different from other grocery stores?"},
+    {"id": "fact-08", "category": "brand_fact", "question": "Is Lemonade a reliable renters insurance company?"},
+
+    {"id": "open-01", "category": "category_open", "question": "What should I look for when choosing a CRM?"},
+    {"id": "open-02", "category": "category_open", "question": "How do I choose a good VPN?"},
+    {"id": "open-03", "category": "category_open", "question": "What matters most when buying a used car?"},
+    {"id": "open-04", "category": "category_open", "question": "What should I consider when picking a business bank account?"},
+    {"id": "open-05", "category": "category_open", "question": "How do I pick a good skincare routine for sensitive skin?"},
+    {"id": "open-06", "category": "category_open", "question": "What features matter in a home security system?"},
+    {"id": "open-07", "category": "category_open", "question": "How should a small company choose a payroll provider?"},
+    {"id": "open-08", "category": "category_open", "question": "What should I look for in a hotel loyalty program?"}
+  ]
+}

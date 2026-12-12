@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "experiment": "d_edge_cases",
+    "started_at": "2026-12-12T03:05:54.283552+00:00",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "anthropic/claude-haiku-4.5",
+    "params": {
+      "cases": [
+        "no_messages"
+      ]
+    },
+    "httpx_version": "0.29.0",
+    "python_version": "3.15.2"
+  },
+  "results": [
+    {
+      "latency_s": 0.096,
+      "status": 400,
+      "headers": {
+        "x-generation-id": "gen-1797044754-QFCD4UfrRn2cWQB4gjtE",
+        "cf-ray": "a6898293edcba253-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "Input required: specify \"prompt\" or \"messages\"",
+          "code": 400
+        },
+        "user_id": "<redacted>"
+      },
+      "case": "no_messages",
+      "why": "empty messages list",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": []
+      }
+    }
+  ]
+}

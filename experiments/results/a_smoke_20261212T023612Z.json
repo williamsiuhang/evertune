@@ -1,0 +1,732 @@
+{
+  "meta": {
+    "experiment": "a_smoke",
+    "started_at": "2026-12-12T02:35:59.389486+00:00",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "anthropic/claude-haiku-4.5",
+    "params": {
+      "prompt_ids": [
+        "rec-01",
+        "cmp-01",
+        "fact-03"
+      ],
+      "request_params": "defaults"
+    },
+    "httpx_version": "0.29.0",
+    "python_version": "3.15.2"
+  },
+  "key_info": {
+    "latency_s": 0.147,
+    "status": 200,
+    "headers": {
+      "cf-ray": "a68956c1ae8d9dab-YYZ"
+    },
+    "body": {
+      "data": {
+        "is_management_key": false,
+        "is_provisioning_key": false,
+        "limit": 50,
+        "limit_reset": null,
+        "limit_remaining": 49.999511,
+        "include_byok_in_limit": true,
+        "budgets": [
+          {
+            "scope": "workspace",
+            "guardrail_id": null,
+            "budget_id": "2abd4f7f-abb2-457a-bd56-d6517878a159",
+            "limit_usd": 300,
+            "spend_usd": 0.000489,
+            "remaining_usd": 299.999511,
+            "reset_interval": null,
+            "resets_at": null,
+            "include_byok": true
+          },
+          {
+            "scope": "key_limit",
+            "guardrail_id": null,
+            "budget_id": null,
+            "limit_usd": 50,
+            "spend_usd": 0.000489,
+            "remaining_usd": 49.999511,
+            "reset_interval": null,
+            "resets_at": null,
+            "include_byok": true
+          }
+        ],
+        "effective_budget": {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 50,
+          "spend_usd": 0.000489,
+          "remaining_usd": 49.999511,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": true
+        },
+        "usage": 0.000489,
+        "usage_daily": 0.000489,
+        "usage_weekly": 0.000489,
+        "usage_monthly": 0.000489,
+        "byok_usage": 0,
+        "byok_usage_daily": 0,
+        "byok_usage_weekly": 0,
+        "byok_usage_monthly": 0,
+        "is_free_tier": false,
+        "expires_at": null,
+        "allowed_data_regions": [
+          "global"
+        ],
+        "free_model_daily_requests": {
+          "used": 0,
+          "limit": 1000,
+          "remaining": 1000
+        },
+        "rate_limit": {
+          "requests": -1,
+          "interval": "10s",
+          "note": "This field is deprecated and safe to ignore."
+        }
+      }
+    }
+  },
+  "model_info": {
+    "visible_to_key": [
+      "anthropic/claude-haiku-4.5"
+    ],
+    "endpoints_for_key": [
+      {
+        "name": "Google | anthropic/claude-4.5-haiku-20251001",
+        "model_id": "anthropic/claude-haiku-4.5",
+        "model_name": "Anthropic: Claude Haiku 4.5",
+        "context_length": 200000,
+        "pricing": {
+          "prompt": "0.000001",
+          "completion": "0.000005",
+          "web_search": "0.01",
+          "input_cache_read": "0.0000001",
+          "input_cache_write": "0.00000125",
+          "input_cache_write_1h": "0.000002",
+          "discount": 0
+        },
+        "provider_name": "Google",
+        "tag": "google-vertex/global",
+        "service_tier": null,
+        "quantization": "unknown",
+        "max_completion_tokens": 64000,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "tools",
+          "tool_choice",
+          "top_k",
+          "structured_outputs",
+          "stop"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:bash": {
+            "type": "bash_20250124"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": {
+          "p50": 475.5,
+          "p75": 680.25,
+          "p90": 1114,
+          "p99": 3421.920000000003
+        },
+        "throughput_last_30m": {
+          "p50": 102,
+          "p75": 74,
+          "p90": 62.400000000000006,
+          "p99": 37.44
+        },
+        "perf_last_30m_by_workload": {
+          "text_generation": {
+            "latency": {
+              "p50": 475.5,
+              "p75": 680.25,
+              "p90": 1114,
+              "p99": 3421.920000000003
+            },
+            "throughput": {
+              "p50": 102,
+              "p75": 74,
+              "p90": 62.400000000000006,
+              "p99": 37.44
+            },
+            "request_count": 1112
+          }
+        }
+      }
+    ],
+    "public_endpoints": [
+      {
+        "name": "Azure | anthropic/claude-4.5-haiku-20251001",
+        "model_id": "anthropic/claude-haiku-4.5",
+        "model_name": "Anthropic: Claude Haiku 4.5",
+        "context_length": 200000,
+        "pricing": {
+          "prompt": "0.000001",
+          "completion": "0.000005",
+          "web_search": "0.01",
+          "input_cache_read": "0.0000001",
+          "input_cache_write": "0.00000125",
+          "input_cache_write_1h": "0.000002",
+          "discount": 0
+        },
+        "provider_name": "Azure",
+        "tag": "azure/global",
+        "service_tier": null,
+        "quantization": "unknown",
+        "max_completion_tokens": 64000,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "structured_outputs",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "max_completion_tokens",
+          "tools",
+          "tool_choice",
+          "top_k",
+          "response_format"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": null,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:bash": {
+            "type": "bash_20250124"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      },
+      {
+        "name": "Amazon Bedrock | anthropic/claude-4.5-haiku-20251001",
+        "model_id": "anthropic/claude-haiku-4.5",
+        "model_name": "Anthropic: Claude Haiku 4.5",
+        "context_length": 200000,
+        "pricing": {
+          "prompt": "0.000001",
+          "completion": "0.000005",
+          "web_search": "0.01",
+          "input_cache_read": "0.0000001",
+          "input_cache_write": "0.00000125",
+          "input_cache_write_1h": "0.000002",
+          "discount": 0
+        },
+        "provider_name": "Amazon Bedrock",
+        "tag": "amazon-bedrock/global",
+        "service_tier": null,
+        "quantization": "unknown",
+        "max_completion_tokens": 64000,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "top_k",
+          "stop",
+          "tools",
+          "tool_choice",
+          "structured_outputs",
+          "response_format"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:bash": {
+            "type": "bash_20250124"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      },
+      {
+        "name": "Google | anthropic/claude-4.5-haiku-20251001",
+        "model_id": "anthropic/claude-haiku-4.5",
+        "model_name": "Anthropic: Claude Haiku 4.5",
+        "context_length": 200000,
+        "pricing": {
+          "prompt": "0.000001",
+          "completion": "0.000005",
+          "web_search": "0.01",
+          "input_cache_read": "0.0000001",
+          "input_cache_write": "0.00000125",
+          "input_cache_write_1h": "0.000002",
+          "discount": 0
+        },
+        "provider_name": "Google",
+        "tag": "google-vertex/global",
+        "service_tier": null,
+        "quantization": "unknown",
+        "max_completion_tokens": 64000,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "tools",
+          "tool_choice",
+          "top_k",
+          "structured_outputs",
+          "stop"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:bash": {
+            "type": "bash_20250124"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      },
+      {
+        "name": "Anthropic | anthropic/claude-4.5-haiku-20251001",
+        "model_id": "anthropic/claude-haiku-4.5",
+        "model_name": "Anthropic: Claude Haiku 4.5",
+        "context_length": 200000,
+        "pricing": {
+          "prompt": "0.000001",
+          "completion": "0.000005",
+          "web_search": "0.01",
+          "input_cache_read": "0.0000001",
+          "input_cache_write": "0.00000125",
+          "input_cache_write_1h": "0.000002",
+          "discount": 0
+        },
+        "provider_name": "Anthropic",
+        "tag": "anthropic",
+        "service_tier": null,
+        "quantization": "unknown",
+        "max_completion_tokens": 64000,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "top_k",
+          "stop",
+          "tools",
+          "tool_choice",
+          "structured_outputs",
+          "response_format"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:web_search": {
+            "type": "web_search_20260209"
+          },
+          "openrouter:bash": {
+            "type": "bash_20250124"
+          },
+          "openrouter:advisor": {
+            "type": "advisor_20260301"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      }
+    ],
+    "public_entry": {
+      "id": "anthropic/claude-haiku-4.5",
+      "canonical_slug": "anthropic/claude-4.5-haiku-20251001",
+      "hugging_face_id": "",
+      "is_open_weight": false,
+      "name": "Anthropic: Claude Haiku 4.5",
+      "created": 1760547638,
+      "description": "Claude Haiku 4.5 is Anthropic\u2019s fastest and most efficient model, delivering near-frontier intelligence at a fraction of the cost and latency of larger Claude models. Matching Claude Sonnet 4\u2019s performance...",
+      "context_length": 200000,
+      "architecture": {
+        "modality": "text+image+file->text",
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Claude",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.000001",
+        "completion": "0.000005",
+        "web_search": "0.01",
+        "input_cache_read": "0.0000001",
+        "input_cache_write": "0.00000125",
+        "input_cache_write_1h": "0.000002"
+      },
+      "top_provider": {
+        "context_length": 200000,
+        "max_completion_tokens": 64000,
+        "is_moderated": true
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_p"
+      ],
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/anthropic/claude-4.5-haiku-20251001/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "benchmarks": {
+        "design_arena": [
+          {
+            "arena": "models",
+            "category": "3d",
+            "elo": 1031,
+            "win_rate": 41,
+            "rank": 116
+          },
+          {
+            "arena": "models",
+            "category": "asciiart",
+            "elo": 1093,
+            "win_rate": 47.5,
+            "rank": 59
+          },
+          {
+            "arena": "models",
+            "category": "codecategories",
+            "elo": 1156,
+            "win_rate": 44.9,
+            "rank": 108
+          },
+          {
+            "arena": "models",
+            "category": "dataviz",
+            "elo": 1117,
+            "win_rate": 45.8,
+            "rank": 105
+          },
+          {
+            "arena": "models",
+            "category": "gamedev",
+            "elo": 1060,
+            "win_rate": 44.5,
+            "rank": 108
+          },
+          {
+            "arena": "models",
+            "category": "svg",
+            "elo": 1066,
+            "win_rate": 39.1,
+            "rank": 91
+          },
+          {
+            "arena": "models",
+            "category": "uicomponent",
+            "elo": 1079,
+            "win_rate": 42.7,
+            "rank": 108
+          },
+          {
+            "arena": "models",
+            "category": "website",
+            "elo": 1164,
+            "win_rate": 45.2,
+            "rank": 109
+          }
+        ],
+        "artificial_analysis": {
+          "intelligence_index": 7,
+          "coding_index": null,
+          "agentic_index": null,
+          "finance_and_accounting_index": 19,
+          "strategy_and_ops_index": 11,
+          "legal_index": 18,
+          "healthcare_and_medical_index": 12,
+          "engineering_index": 17,
+          "economics_index": 19,
+          "cyber_index": null,
+          "openness_index": 11,
+          "multilingual_index": 83,
+          "decision_index": null
+        }
+      },
+      "reasoning": {
+        "mandatory": false
+      }
+    }
+  },
+  "results": [
+    {
+      "latency_s": 4.052,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797042960-i6n1RJlmTTrHLBjiIF0D",
+        "cf-ray": "a68956c9fa709dab-YYZ"
+      },
+      "body": {
+        "id": "gen-1797042960-i6n1RJlmTTrHLBjiIF0D",
+        "object": "chat.completion",
+        "created": 1797042960,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5 Salespeople\n\nThe best choice depends on your specific needs, but here are top contenders:\n\n## **HubSpot CRM**\n- **Free tier** covers basic needs (contacts, deals, tasks)\n- Scales as you grow\n- User-friendly interface\n- Good integration options\n\n## **Pipedrive**\n- Sales-focused design\n- Visual pipeline management\n- Affordable pricing (~$10-50/user/month)\n- Excellent for tracking deals\n\n## **Zoho CRM**\n- Very affordable (~$12-65/user/month)\n- Comprehensive features\n- Good for customization\n- Includes automation tools\n\n## **Microsoft Dynamics 365 Sales**\n- If you use Office 365/Microsoft ecosystem\n- Professional but pricier\n- Strong integration with existing Microsoft tools\n\n## **Key Considerations**\n\n\u2713 **Budget**: Start free/cheap and upgrade as needed\n\u2713 **Ease of use**: Adoption is critical with small teams\n\u2713 **Integration**: Does it connect with your existing tools?\n\u2713 **Mobile access**: Important for field salespeople\n\u2713 **Reporting**: Can you track metrics that matter?\n\n## **My Recommendation**\nFor 5 salespeople, **HubSpot CRM** (free) or **Pipedrive** offer the best balance of affordability, usability, and sales-specific features. Try the free versions first\u2014adoption matters more than features you won't use.\n\nWhat type of business are you in? That might help narrow it down further.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 359,
+          "total_tokens": 398,
+          "cost": 0.001834,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001834,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.001795
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {},
+      "prompt_id": "rec-01"
+    },
+    {
+      "latency_s": 4.019,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797042965-DkaS9zdPukqazsiZOWFb",
+        "cf-ray": "a68956e34b679dab-YYZ"
+      },
+      "body": {
+        "id": "gen-1797042965-DkaS9zdPukqazsiZOWFb",
+        "object": "chat.completion",
+        "created": 1797042965,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Salesforce vs HubSpot for Startups\n\n**HubSpot is generally better for most growing startups** because:\n\n- **Lower cost**: Free tier + affordable paid plans\n- **Easier to implement**: Less technical setup required\n- **Integrated marketing**: CRM + email + landing pages in one platform\n- **User-friendly**: Shorter learning curve\n- **All-in-one**: Reduces need to buy multiple tools early on\n\n**Choose Salesforce if you need:**\n\n- Advanced customization for complex workflows\n- Enterprise-level scalability (planning for rapid, massive growth)\n- Deep integration with existing enterprise systems\n- Sophisticated reporting/forecasting\n\n## Key Comparison\n\n| Factor | HubSpot | Salesforce |\n|--------|---------|-----------|\n| **Setup time** | Days | Weeks |\n| **Learning curve** | Gentle | Steep |\n| **Starting price** | Free/$45/mo | $165/mo |\n| **Best for** | SMBs, marketing-focused | Enterprise complexity |\n\n## Recommendation\n\n**Start with HubSpot**, then migrate to Salesforce later if you outgrow it. HubSpot lets you validate your sales process without heavy investment, and you can transition when you have:\n- 50+ employees\n- Complex sales workflows\n- Need for custom development\n\nThis approach lets you grow lean first, invest heavily later.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 41,
+          "completion_tokens": 318,
+          "total_tokens": 359,
+          "cost": 0.001631,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001631,
+            "upstream_inference_prompt_cost": 4.1e-05,
+            "upstream_inference_completions_cost": 0.00159
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {},
+      "prompt_id": "cmp-01"
+    },
+    {
+      "latency_s": 3.141,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797042969-pGOAyEBzpasFgMyBiPlK",
+        "cf-ray": "a68956fc6ed09dab-YYZ"
+      },
+      "body": {
+        "id": "gen-1797042969-pGOAyEBzpasFgMyBiPlK",
+        "object": "chat.completion",
+        "created": 1797042969,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Stripe Overview\n\n## What It Does\nStripe is a payment processing platform that enables businesses to accept and manage online payments. Key functions include:\n\n- **Payment acceptance**: Credit cards, digital wallets, bank transfers, and local payment methods\n- **Subscription billing**: Recurring payments for subscription businesses\n- **Payouts**: Transferring funds to business bank accounts\n- **Invoicing**: Creating and sending invoices to customers\n- **Fraud prevention**: Built-in security and fraud detection\n- **Analytics**: Transaction tracking and reporting\n\n## Who Uses It\n\n**Primary users:**\n- **E-commerce businesses**: Online retailers of all sizes\n- **SaaS companies**: Software-as-a-service platforms requiring recurring billing\n- **Marketplaces**: Platforms that need to manage multiple vendors\n- **Service providers**: Consultants, freelancers, agencies\n- **Nonprofits**: Organizations accepting donations\n- **Global businesses**: Companies selling internationally\n\n**Size range**: From startups and small businesses to large enterprises like Lyft, Shopify, and Twitter use Stripe's services.\n\nStripe appeals to developers because it offers flexible APIs and comprehensive documentation, while also being accessible to non-technical users through its dashboard and integrations with popular platforms.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 35,
+          "completion_tokens": 277,
+          "total_tokens": 312,
+          "cost": 0.00142,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00142,
+            "upstream_inference_prompt_cost": 3.5e-05,
+            "upstream_inference_completions_cost": 0.001385
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {},
+      "prompt_id": "fact-03"
+    }
+  ]
+}

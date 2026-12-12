@@ -36,3 +36,33 @@ We're less interested in a "completed checklist" and more interested in what you
 - Anything you discovered about this model — quirks, failure modes, parameters that mattered, things that surprised you compared to other LLMs you've used.
 - Decisions you made and the tradeoffs behind them. If you tried something that didn't work, that's worth including too.
 - What you'd want to do next if this were going to production, and what you'd want to know before getting there.
+
+# Local setup
+
+1. Create a virtual environment and install the pinned dependencies:
+
+   ```bash
+   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+   ```
+
+2. Copy `.env.example` to `.env` and paste the supplied key after `OPENROUTER_API_KEY=`. `.env` is gitignored; never commit it.
+
+   | Variable | Required | Default | Meaning |
+   | --- | --- | --- | --- |
+   | `OPENROUTER_API_KEY` | yes | none | The key Evertune supplied |
+   | `OPENROUTER_MODEL` | no | `anthropic/claude-haiku-4.5` | OpenRouter model ID |
+   | `OPENROUTER_BASE_URL` | no | `https://openrouter.ai/api/v1` | API root |
+
+3. Check the setup without sending any requests:
+
+   ```bash
+   .venv/bin/python experiments/a_smoke.py --dry-run
+   ```
+
+4. Check the key and the model's price. This sends two requests that cost nothing:
+
+   ```bash
+   .venv/bin/python experiments/a_smoke.py --info-only
+   ```
+
+Discovery experiments live in `experiments/`; see issue #2 and `AGENTS.md`.

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "experiment": "a_smoke",
+    "started_at": "2026-12-10T21:11:37.434190+00:00",
+    "project": "evertune-tests",
+    "location": "us-central1",
+    "model": "gemini-2.5-flash",
+    "params": {
+      "prompt_ids": [
+        "rec-01",
+        "cmp-01",
+        "fact-03"
+      ],
+      "generation_config": "defaults"
+    },
+    "google_genai_version": "3.9.0",
+    "python_version": "3.15.2"
+  },
+  "results": [
+    {
+      "latency_s": 2.124,
+      "error": {
+        "type": "google.genai.errors.ClientError",
+        "message": "403 PERMISSION_DENIED. {'error': {'code': 403, 'message': \"Permission 'aiplatform.endpoints.predict' denied on resource '//aiplatform.googleapis.com/projects/evertune-tests/locations/us-central1/publishers/google/models/gemini-2.5-flash' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNjFjYy0yOTBjLTdjN2QtYWI4NC1iZmEyYTAxYTIyZjMSV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D .\", 'status': 'PERMISSION_DENIED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'aiplatform.googleapis.com', 'metadata': {'resource': 'projects/evertune-tests/locations/us-central1/publishers/google/models/gemini-2.5-flash', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNjFjYy0yOTBjLTdjN2QtYWI4NC1iZmEyYTAxYTIyZjMSV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D', 'permission': 'aiplatform.endpoints.predict', 'error_info_id': 'CiQwMWEyNjFjYy0yOTBjLTdjN2QtYWI4NC1iZmEyYTAxYTIyZjMSV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA=='}}]}}"
+      },
+      "prompt_id": "rec-01"
+    },
+    {
+      "latency_s": 0.078,
+      "error": {
+        "type": "google.genai.errors.ClientError",
+        "message": "403 PERMISSION_DENIED. {'error': {'code': 403, 'message': \"Permission 'aiplatform.endpoints.predict' denied on resource '//aiplatform.googleapis.com/projects/evertune-tests/locations/us-central1/publishers/google/models/gemini-2.5-flash' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNjFjYy0yOTViLTdiZGMtYTY4ZS1mNjdiMjhhMzA2NzkSV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D .\", 'status': 'PERMISSION_DENIED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'aiplatform.googleapis.com', 'metadata': {'error_info_id': 'CiQwMWEyNjFjYy0yOTViLTdiZGMtYTY4ZS1mNjdiMjhhMzA2NzkSV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA==', 'resource': 'projects/evertune-tests/locations/us-central1/publishers/google/models/gemini-2.5-flash', 'permission': 'aiplatform.endpoints.predict', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNjFjYy0yOTViLTdiZGMtYTY4ZS1mNjdiMjhhMzA2NzkSV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D'}}]}}"
+      },
+      "prompt_id": "cmp-01"
+    },
+    {
+      "latency_s": 0.113,
+      "error": {
+        "type": "google.genai.errors.ClientError",
+        "message": "403 PERMISSION_DENIED. {'error': {'code': 403, 'message': \"Permission 'aiplatform.endpoints.predict' denied on resource '//aiplatform.googleapis.com/projects/evertune-tests/locations/us-central1/publishers/google/models/gemini-2.5-flash' (or it may not exist). Remediate access with this Troubleshooter URL or share it with your administrator - https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNjFjYy0yOWNkLTdmODctODBiZC1hYzZjYTlkZWJmMGISV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D .\", 'status': 'PERMISSION_DENIED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'IAM_PERMISSION_DENIED', 'domain': 'aiplatform.googleapis.com', 'metadata': {'error_info_id': 'CiQwMWEyNjFjYy0yOWNkLTdmODctODBiZC1hYzZjYTlkZWJmMGISV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA==', 'permission': 'aiplatform.endpoints.predict', 'resource': 'projects/evertune-tests/locations/us-central1/publishers/google/models/gemini-2.5-flash', 'troubleshooter_url': 'https://console.cloud.google.com/iam-admin/troubleshooter/summary;errorId=CiQwMWEyNjFjYy0yOWNkLTdmODctODBiZC1hYzZjYTlkZWJmMGISV3Byb2plY3RzL2V2ZXJ0dW5lLXRlc3RzL2xvY2F0aW9ucy91cy1jZW50cmFsMS9wdWJsaXNoZXJzL2dvb2dsZS9tb2RlbHMvZ2VtaW5pLTIuNS1mbGFzaA%3D%3D'}}]}}"
+      },
+      "prompt_id": "fact-03"
+    }
+  ]
+}

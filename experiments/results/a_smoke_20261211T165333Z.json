@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "experiment": "a_smoke",
+    "started_at": "2026-12-11T16:53:31.794529+00:00",
+    "project": "experiments-517416",
+    "location": "us-central1",
+    "model": "gemini-2.5-flash",
+    "params": {
+      "prompt_ids": [
+        "rec-01",
+        "cmp-01",
+        "fact-03"
+      ],
+      "generation_config": "defaults"
+    },
+    "google_genai_version": "3.9.0",
+    "python_version": "3.15.2"
+  },
+  "results": [
+    {
+      "latency_s": 0.988,
+      "error": {
+        "type": "google.genai.errors.ClientError",
+        "message": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/experiments-517416/locations/us-central1/publishers/google/models/gemini-2.5-flash` was not found or your project does not have access to it. Ensure you are using a valid model name and that the model is available in the specified region. For more information, see: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations.', 'status': 'NOT_FOUND'}}"
+      },
+      "prompt_id": "rec-01"
+    },
+    {
+      "latency_s": 0.118,
+      "error": {
+        "type": "google.genai.errors.ClientError",
+        "message": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/experiments-517416/locations/us-central1/publishers/google/models/gemini-2.5-flash` was not found or your project does not have access to it. Ensure you are using a valid model name and that the model is available in the specified region. For more information, see: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations.', 'status': 'NOT_FOUND'}}"
+      },
+      "prompt_id": "cmp-01"
+    },
+    {
+      "latency_s": 0.095,
+      "error": {
+        "type": "google.genai.errors.ClientError",
+        "message": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/experiments-517416/locations/us-central1/publishers/google/models/gemini-2.5-flash` was not found or your project does not have access to it. Ensure you are using a valid model name and that the model is available in the specified region. For more information, see: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations.', 'status': 'NOT_FOUND'}}"
+      },
+      "prompt_id": "fact-03"
+    }
+  ]
+}

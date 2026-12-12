@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "experiment": "b_reasoning",
+    "started_at": "2026-12-12T02:41:30.439059+00:00",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "anthropic/claude-haiku-4.5",
+    "params": {
+      "prompt_ids": [
+        "rec-01"
+      ],
+      "settings": {
+        "off": {},
+        "budget_1024": {
+          "reasoning": {
+            "max_tokens": 1024
+          }
+        },
+        "budget_4096": {
+          "reasoning": {
+            "max_tokens": 4096
+          }
+        },
+        "effort_high": {
+          "reasoning": {
+            "effort": "high"
+          }
+        }
+      }
+    },
+    "httpx_version": "0.29.0",
+    "python_version": "3.15.2"
+  },
+  "results": [
+    {
+      "latency_s": 4.002,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797043290-bJn9zgAV2EGZr7zrGGhJ",
+        "cf-ray": "a6895ed7c8adb634-YYZ"
+      },
+      "body": {
+        "id": "gen-1797043290-bJn9zgAV2EGZr7zrGGhJ",
+        "object": "chat.completion",
+        "created": 1797043290,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5-Person Sales Teams\n\nHere are top choices, depending on your priorities:\n\n## **Best Overall: HubSpot CRM**\n- Free tier covers basic needs (contacts, deals, tasks)\n- Scales as you grow\n- Intuitive interface, good training resources\n- Excellent for teams new to CRM\n\n## **Most Affordable: Pipedrive**\n- Purpose-built for sales pipelines\n- Visual, easy-to-use interface\n- Reasonable pricing ($15-99/user/month)\n- Great mobile app\n\n## **Most Flexible: Zoho CRM**\n- Very affordable pricing\n- Highly customizable\n- Good automation features\n- Best value for feature-rich system\n\n## **Best for Simplicity: Freshsales**\n- Clean, modern design\n- AI-powered insights\n- Good reporting tools\n- Reasonable pricing\n\n## **Key Questions to Consider:**\n- **Budget**: Free/freemium vs. paid?\n- **Industry**: Any specific needs (manufacturing, services, etc.)?\n- **Integration needs**: What other tools do you use?\n- **Customization**: How much tweaking do you need?\n- **Phone/email volume**: Do you need heavy communication logging?\n\n## **My Recommendation**\nStart with **HubSpot's free tier** to test drive CRM\u2014it's low-risk and gives you time to identify what features matter most before committing to paid plans.\n\nWhat's your primary concern: cost, ease of use, or specific features?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 349,
+          "total_tokens": 388,
+          "cost": 0.001784,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001784,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.001745
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {},
+      "prompt_id": "rec-01",
+      "setting": "off"
+    },
+    {
+      "latency_s": 4.654,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797043294-ghiUsMTmAXCs5e093r7i",
+        "cf-ray": "a6895eefdc55b634-YYZ"
+      },
+      "body": {
+        "id": "gen-1797043294-ghiUsMTmAXCs5e093r7i",
+        "object": "chat.completion",
+        "created": 1797043294,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5-Person Sales Teams\n\n## Top Recommendations\n\n**HubSpot CRM**\n- Free tier covers basic needs well\n- Very user-friendly and intuitive\n- Good for teams scaling up\n- Strong integrations\n\n**Pipedrive**\n- Sales-focused interface\n- Affordable pricing ($14-99/user/month)\n- Excellent for pipeline management\n- Great mobile app\n\n**Zoho CRM**\n- Very affordable\n- Highly customizable\n- Good feature set for the price\n- Decent learning curve\n\n## Key Factors to Consider\n\n1. **Budget** - Free/low-cost options exist, but weigh against features you need\n2. **Ease of use** - Your team will need quick adoption\n3. **Core features needed**:\n   - Contact management\n   - Pipeline/deal tracking\n   - Activity logging\n   - Reporting\n\n4. **Integration requirements** - What tools do you already use?\n5. **Growth** - Will you need to scale to 10+ users?\n\n## My Suggestion\n\nFor 5 salespeople, **HubSpot CRM (free) or Pipedrive** are strong choices:\n- Start with **HubSpot free** if you want zero cost with solid features\n- Choose **Pipedrive** if sales pipeline visibility is your priority\n\n**What specific features matter most to you?** That would help narrow it down further.",
+              "refusal": null,
+              "reasoning": "The user is asking for a recommendation on the best CRM (Customer Relationship Management) for a small business with five salespeople. This is a practical business question. I should provide helpful guidance based on common criteria for small business CRMs.\n\nKey considerations for a small business with 5 salespeople:\n- Affordability/pricing\n- Ease of use\n- Scalability\n- Features needed\n- Integration capabilities\n\nI should mention several good options and explain what makes them suitable, rather than just saying one is \"the best\" - since the best choice depends on specific needs.",
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "The user is asking for a recommendation on the best CRM (Customer Relationship Management) for a small business with five salespeople. This is a practical business question. I should provide helpful guidance based on common criteria for small business CRMs.\n\nKey considerations for a small business with 5 salespeople:\n- Affordability/pricing\n- Ease of use\n- Scalability\n- Features needed\n- Integration capabilities\n\nI should mention several good options and explain what makes them suitable, rather than just saying one is \"the best\" - since the best choice depends on specific needs.",
+                  "format": "anthropic-claude-v1",
+                  "index": 0,
+                  "signature": "EtEGCqQBCBQQAhgCKkBPSBqL10eiyL5R6bZue7uYoK2cjxs515KUROw2rIC0Q9PUMHpZW/T6k+ovfZS6KpmxfcIecfa4+aNCElhMWGl3MhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgwxMjc5MzE5ODk1OTZ6HnVwcm9mXzAxMUNldmlOYUh3WGdXanJIczVEWW8yNagB4Ojy2AYSDGjUK4UVlUIYjW+j2hoMLLkAwvpLG5vK4ULHIjBICfTnc7Fc1G+idRoDXpbWs3qgdv/8+TnCECkfDG3oQNGbGQqQpoF8jaAQGy+aUEEq2QSV0VyzY0nhhIp4BW+NX+rlF2KR5HTq/2QnyqDVSzFJ9vHCyFKXJmfTXDP9oDtWJqkg2ggBOQDE1uZE7TuCx/mQxnYpLMnEGSlKiiTDW0oxQrrY+dYnZi3tDSxlAiaAfGICQDHxqW4FL/sMj3TZODKGNlcVm2gs7w+KUd74TQCyhnbVJo6+cir3IvmzBtcpaNOyNStyuF8XsvdTi9jVPAWucF3aSrMt9vThZ7GplcrSw7EHzs8+dbd0cCiUd7rT0XgxiaCTjoFruAv3ABhiG2jH6qDvNKFTPL5anBLc3YKtXDM6WfUZQyodOJK0cUWASnkNYn2mFCtXPxnfSJjK/CyWGKG0x4yoMH8BVzo8VlTkZHyUCN0w4CXcKl1n3fFuGqI1yJmugZ45RBq4OKv01H2ITreNFuHe3tLMagPy8Ht71itAmXYgFJsTW5kCjmpCGsRNu/BFZWy0t36CjvusoLiLqNsofZx/sXmuA2Wpf1OQbeIvAlNNYD5F15TgbepWxhDBY88KdJ5fXhWTKfvdFOY4Q8GUf8F60PKKVmNFsh/5uHrTtoBizZRShe3TcgSXhv9NctnU/y6zk7uFi02xyTaFuOKMBLIxygbTzwv8fxmLUaXxK3ErMDITYgnmj4qKQjT3cRNbIA+9dlaJ6rRqaW7gyNvzE6wT7DVWGy4DZmvgpb6+7VAXmmExOIYdgrHFpx2eK2DuYHKqTXetixEUa+5fvkB1UdXntJA4qU9aEkCkTEdxSVfAHv+1rm+6g7K3H+dEGdnTNXT+4yMKzMEtbbqvh4o9iOGX4p/JGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ"
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 69,
+          "completion_tokens": 457,
+          "total_tokens": 526,
+          "cost": 0.002354,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002354,
+            "upstream_inference_prompt_cost": 6.9e-05,
+            "upstream_inference_completions_cost": 0.002285
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 129,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {
+        "reasoning": {
+          "max_tokens": 1024
+        }
+      },
+      "prompt_id": "rec-01",
+      "setting": "budget_1024"
+    },
+    {
+      "latency_s": 5.384,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797043299-ytibCLfFZzVQN9jYFXWc",
+        "cf-ray": "a6895f0cfb22b634-YYZ"
+      },
+      "body": {
+        "id": "gen-1797043299-ytibCLfFZzVQN9jYFXWc",
+        "object": "chat.completion",
+        "created": 1797043299,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5-Person Sales Team\n\n**Top recommendations:**\n\n1. **HubSpot CRM** (Free-$120/month)\n   - Free tier handles contacts, deals, and basic automation\n   - User-friendly and widely used\n   - Excellent for scaling\n\n2. **Pipedrive** ($15-$99/month per user)\n   - Built specifically for salespeople\n   - Intuitive pipeline visualization\n   - Great deal tracking\n\n3. **Zoho CRM** ($20-$45/month per user)\n   - Very affordable for small teams\n   - Customizable and feature-rich\n   - Good support\n\n**Selection factors:**\n- **Budget**: HubSpot free tier or Zoho are most cost-effective\n- **Ease of use**: Pipedrive or HubSpot are most intuitive\n- **Features needed**: Consider forecasting, automation, integrations\n- **Growth plans**: Pick something that scales with your team\n\n**My suggestion:** Start with **HubSpot's free CRM** to test-drive features without commitment, or **Pipedrive** if you want a sales-focused platform from day one.\n\nWhat specific features matter most to your team\u2014forecasting, automation, reporting, or mobile access?",
+              "refusal": null,
+              "reasoning": "The user is asking for a CRM recommendation for a small business with 5 salespeople. This is a common question and there are several good options. I should consider:\n\n1. Key factors for small businesses: affordability, ease of use, not too complex, good support\n2. Popular CRMs that work well for small teams\n3. The fact that with 5 salespeople, they want something that scales but isn't overkill\n\nSome of the best options for small businesses:\n- HubSpot CRM (free version available, affordable)\n- Zoho CRM (very affordable, good features)\n- Pipedrive (sales-focused, great for small teams)\n- Freshsales (user-friendly, good pricing)\n- Insightly (project management + CRM)\n\nI should provide a balanced answer mentioning a few good options rather than just one, since \"best\" depends on their specific needs. But I can highlight one or two as particularly strong for this size business.",
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "The user is asking for a CRM recommendation for a small business with 5 salespeople. This is a common question and there are several good options. I should consider:\n\n1. Key factors for small businesses: affordability, ease of use, not too complex, good support\n2. Popular CRMs that work well for small teams\n3. The fact that with 5 salespeople, they want something that scales but isn't overkill\n\nSome of the best options for small businesses:\n- HubSpot CRM (free version available, affordable)\n- Zoho CRM (very affordable, good features)\n- Pipedrive (sales-focused, great for small teams)\n- Freshsales (user-friendly, good pricing)\n- Insightly (project management + CRM)\n\nI should provide a balanced answer mentioning a few good options rather than just one, since \"best\" depends on their specific needs. But I can highlight one or two as particularly strong for this size business.",
+                  "format": "anthropic-claude-v1",
+                  "index": 0,
+                  "signature": "EvwICqQBCBQQAhgCKkA6UoxRfvbr382U3Emn5Msadl+yQpagvnpupW8VoLq+YbCmq8g48eRaqxQd+p4qMsjGmQBO8xTCy6WeFYd76G3eMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgwxMjc5MzE5ODk1OTZ6HnVwcm9mXzAxMUNldmlOYUh3WGdXanJIczVEWW8yNagB5ejy2AYSDDSG6IcSU5kYrycSrBoMS2yZDwtvkXXnmhUIIjCc6/HBtglm5SVnB8R0YOA2gIWlum9JfKI0xv5uA6d7TLT6ii/fAObKIDSXFc2uNW4qhAd8DDuDLbq9RotnLPnIUSCPHHrz2O6+PinvWDsSDapvIHWytRgrs1JbwsjjraXsiA/D8KNRw7Eqtjbsa3ABBCva5V39USD6CpiShBIFLVhnx2jWdbG1uHkKWi/kVgoflkxp9fZ/I60/xirz0TMWLw+lkGfwkGZiGTMskzlo1K37NbKBrQo+8kpy7Z28ur7EEvsyHkIqPBF/0CfmY6A1NMd00ij9++tzqBWuElJUsP5QTmFj0Hm/SBNv5DiBpFu0awudjQ6/Y1KRyv12v64+9DCcWjASi11jQk9Ng0QirUXVV/C3TdLdMKUwSMAS12UDMx9bq7+WLALXQg+TyZFRJInQpeNygZQhXqj2GYx70cKNktodRNK9i4AUdjdg8i7yFBRTCmN2BEaDt629HojPXPIqWjwmqzpGrt0LOYxR4qMYGwyKmHkyhP/9QtAqPurWM/0uUVT21soVodaHV5Idif3A1iLcmqN25THBmnoDx9juO2nBCv+qnlBmvBfgidgk3jPXf0fmbAYz9vJyhtGLGHE1ygT7Wc6RUwAcI8O5fjpGAGwUCKyT6UaJWNvnZdO9+uBA3qKR3jHSrtsBT3IYEKzDHusDwGr3yl3yiYvRHu7Pbbtuehqkjp9rNc84hF9vP+jh4qffLTJKbErQmZ3jT55v6zw30R65N1LE4G7FzChKr5OkujvEIfFMFzWDQ7RiMNo+DO7nJ5V9mZaQ5CMvCS3oBmQTzuX2z7pdrsOZyZ2wZbYACDsN1XcktPL65JoI0NhskUFsIYPKZ07A3vtQxfvcODZnQcfk+P+DOPJWr8P49LqT4OYEU0KK+8OlO2uTR86LKmolhVxiuJ1PkmKhgn4l2+BZIByqrST1qVzzWoZ3zEM/dPn1Sw/imDxqZtf1VpOyE6ImPkJ7EMEjOOFTTF2ZKsfII0Cvs5HcFrgaiO4DGH1Oa+0jBKxJ4Zelycuo/mcf+U4lUKbVCoz/3uuhDzzubaCnubdOaapbVsi2nYmghmzyowGUM7wshlxtFZ7q4pEWyOtmbBJp3R73iZ190nB+/ecNxASkzkKbud5tRtSrp+noTRlPEruYvRXmEx2H3stuztCYqE7XvNrG086fg1gO0BBVsHYX/Po0kjYpXYYgbwV/gZwwUMSXIBB9p74nMt7N8g09C5UWpjstbwCE1nhVSEAiajcYsixzLW+1ulDUyCdU1t4YAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ"
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 69,
+          "completion_tokens": 517,
+          "total_tokens": 586,
+          "cost": 0.002654,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002654,
+            "upstream_inference_prompt_cost": 6.9e-05,
+            "upstream_inference_completions_cost": 0.002585
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 224,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "prompt_id": "rec-01",
+      "setting": "budget_4096"
+    },
+    {
+      "latency_s": 6.793,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797043304-AHnPj8CVNQBG9lVXyZgj",
+        "cf-ray": "a6895f2eae9cb634-YYZ"
+      },
+      "body": {
+        "id": "gen-1797043304-AHnPj8CVNQBG9lVXyZgj",
+        "object": "chat.completion",
+        "created": 1797043304,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5-Person Sales Teams\n\nHere are the top contenders:\n\n## **HubSpot CRM** (Best overall value)\n- Free tier covers basic needs\n- Intuitive interface, minimal learning curve\n- Good scaling if you grow\n- Strong integrations\n\n## **Pipedrive** (Best for sales-focused teams)\n- Affordable ($14-99/user/month)\n- Visual pipeline management (great for tracking deals)\n- Mobile-friendly\n- Fast implementation\n\n## **Zoho CRM** (Most cost-effective)\n- Very budget-friendly ($18-45/user/month)\n- Comprehensive features even at lower tiers\n- Good customization options\n- Steeper learning curve\n\n## **Freshsales** (Good middle ground)\n- Reasonable pricing (~$19-99/user/month)\n- AI-powered features\n- Simple setup\n- Solid support\n\n## **Key questions to ask yourself:**\n- **Budget**: Are you free/low-cost, or willing to invest?\n- **Primary need**: Just contact tracking, or full sales pipeline management?\n- **Existing tools**: Do you use Microsoft/Google ecosystem?\n- **Training tolerance**: How tech-savvy is your team?\n\n**My suggestion**: Start with **HubSpot's free tier** if budget is tight, or **Pipedrive** if you want a sales-first focus. Both scale well as you grow.\n\nWhat's most important to your team right now\u2014contact management, deal tracking, or something else?",
+              "refusal": null,
+              "reasoning": "This is a good practical question about CRM (Customer Relationship Management) systems for small businesses. The user is asking for recommendations for a small sales team of 5 people. I should provide helpful guidance without being too prescriptive, as the \"best\" CRM depends on their specific needs, budget, and use case.\n\nLet me think about popular options that work well for small teams:\n\n1. **HubSpot CRM** - Free version available, good for small teams, user-friendly\n2. **Salesforce Essentials** - Affordable version of Salesforce for small businesses\n3. **Pipedrive** - Designed for sales teams, visual pipeline management\n4. **Zoho CRM** - Budget-friendly, good features for small businesses\n5. **Monday.com** - Project/sales management hybrid\n6. **Freshsales** - Good balance of features and affordability\n7. **Microsoft Dynamics 365** - If already using Microsoft ecosystem\n\nI should give them a balanced answer that considers:\n- Cost\n- Ease of use\n- Key features for sales teams\n- Scalability\n- Integration capabilities\n\nI'll recommend a few solid options with their key pros/cons rather than just one \"best\" option, since what's best really depends on their specific situation.",
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "This is a good practical question about CRM (Customer Relationship Management) systems for small businesses. The user is asking for recommendations for a small sales team of 5 people. I should provide helpful guidance without being too prescriptive, as the \"best\" CRM depends on their specific needs, budget, and use case.\n\nLet me think about popular options that work well for small teams:\n\n1. **HubSpot CRM** - Free version available, good for small teams, user-friendly\n2. **Salesforce Essentials** - Affordable version of Salesforce for small businesses\n3. **Pipedrive** - Designed for sales teams, visual pipeline management\n4. **Zoho CRM** - Budget-friendly, good features for small businesses\n5. **Monday.com** - Project/sales management hybrid\n6. **Freshsales** - Good balance of features and affordability\n7. **Microsoft Dynamics 365** - If already using Microsoft ecosystem\n\nI should give them a balanced answer that considers:\n- Cost\n- Ease of use\n- Key features for sales teams\n- Scalability\n- Integration capabilities\n\nI'll recommend a few solid options with their key pros/cons rather than just one \"best\" option, since what's best really depends on their specific situation.",
+                  "format": "anthropic-claude-v1",
+                  "index": 0,
+                  "signature": "Eq0LCqQBCBQQAhgCKkB0ugrtXyi7ZkLaZODmyZor0u0qRQdrox2hACmQnyBY86nAiWWfYeINIBN2l4o1Mwi7KgumjVs1Y08RO+4xRyNaMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgwxMjc5MzE5ODk1OTZ6HnVwcm9mXzAxMUNldmlOYUh3WGdXanJIczVEWW8yNagB6+jy2AYSDChN17euSLFmnungWRoMQLhEo55c6LEogbl8IjAKlC0AKzack6aOUrgRfQPsHycNIrT+9Wfov+YfDnWLYfbYSbUJYGh/CcV8TSKFrAYqtQlaTx0GZdWLWj2L8eFMnhdZZmh/ZrXcEfbHnea/AGMfbgYErbx52B0KaT6uQ3pObP4BmCKpuWg+oOS80QOvWRknCed8cZwrbbmCEsoaryemJISPFS3T487zWE139/qfDg7hGvIOrEu9szK5OaU2YVzqvos9Z7E2yQ1EXezG7qvTpcxrnsYkzVW9ZOFJh9rtzMW9qsmXyatHG33pa0X223v+xYJoB3b8va7A4pfJVzXohRSrX9xXPo//ADpxGPGCzHDTtLAnmCTvcRnTBGAw48zzbZ4NUs3ZLDe3eZm/Z+YphJQBTVw7BMNtjdIvK8o/XfsiQlUTXnaL56wlzj8rlBFghGQs2jj+7YUjvIQ2mBoqX+X0m4Sd5i7iTjC5+b4OiTsMbmscB6JN5D+PcHzoEdsM9WjDpQboVwn0/emN7bVHk//ZZWVHEuW8nsylxEDIChBFIxGcF1VDOLx7hWJ/85UVTsSFaXjEQq3f12c29jUto1CzC2Cb1cpAPU10IwLYmkMIwhJa92cyA8q2XdgYTEWyU1P5LEgasXvdhGbTESPnecN6uNDAKwlUEa9EhwNf5e2BtO+v3WzDAS86doLmFEwDsJD+twxJmsRlXcnKO/yWL4QpuhfeX9OrGMKdoM9sxA+kavABXosCUc1mhttOrJtJJ5i9xEFp/XC+2qio4fjw3X4Mj38W3HM8HFnZpvSjUjj4aiGTkt+2hYMbjhko5f9XfvjUG5b4xkt8rNj6pKeZqJ+iooJTTDLmBZnuARbUE+NYfn/OOyjBkT+EprE2P0RQizuyOWLYJoGkY0R17+vGkk/VG3McHi9dEFNYI7QbTffGMOviyO5+pXuvM/vkfMa1RHgRwob0ig4uEm5HIsgUeLdL/oFwOM7UF+5AKB2i10S5PBJWWlYxSmg+mhrGlspvJgEkqmm8MS0FJvhF0zIIMPvAZ/YBeyk5IWo3EzgUbsxtl6CLQiDrmS6ciVQXigQSiTMqPAJOoXcI+9Jb8juJDK3aq61ioYFO+ZWwMKJnXgw41xC/jHy0hGw27sz9MBCYJnlsKoCM6r6AcoY4wdncCToOP0K+qGs14lakGkOdDtXlgLaGJhdcpXGmUG/NVrYrHPn+1u14/p+CSvVDfbvkzEpcsNqDrri/NRbiFFCb+wj8Ob/2Z4HGaFXJNCEn04ctBRWFMEyUpUhbBsDQdS82Ctqx+6aj9j+YcuBqDGpmkdoqlItbAhpio5GGUfkjVNkT5lF9WRBYc0lHn9kMM4AcTZ/tb5iIPLHIE1Z5b38UIx9hb/XLX12sTe4psyMQe3lX6qvq8QVaf8G5waZR+n8wqug8aVmJiSfnGqSpZvQe97aTI8NeNY+m96JttD3OhSq7itjHan86OanujOy8ZkzDxJcszUm3+QTIrh8nr8xZXNKq29jkp2c8jRCyVALnndz/hXqVH4WEULoyMXxRsFim4GVbJRzdFsiGhiZ7bf35HFmZAFX7iNi8dVVNdzCJjgVC/CZJIIFzNurBuA51rdKRf5zCk0QDygiTzJVFlqGtPc5Tvj4s2w4Ko7fEJMSS0VblK9wFbbv73wyLhbZ+M+kZy+vXnhPe0YPFLZ85uxdyQRanAtvvgxgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ"
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 69,
+          "completion_tokens": 642,
+          "total_tokens": 711,
+          "cost": 0.003279,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003279,
+            "upstream_inference_prompt_cost": 6.9e-05,
+            "upstream_inference_completions_cost": 0.00321
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 289,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {
+        "reasoning": {
+          "effort": "high"
+        }
+      },
+      "prompt_id": "rec-01",
+      "setting": "effort_high"
+    }
+  ]
+}
