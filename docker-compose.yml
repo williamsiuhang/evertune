@@ -1,0 +1,8 @@
+# Local demo stack. Every container is reachable on a localhost port.
+#   LLM service  http://localhost:8000  (API docs at /docs)
+services:
+  llm-service:
+    build: .
+    env_file: .env   # OPENROUTER_API_KEY and friends; never committed
+    ports:
+      - "8000:8000"

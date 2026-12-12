@@ -70,6 +70,15 @@ Discovery experiments live in `experiments/`; see issue #2 and `AGENTS.md`.
 
 `llm/openrouter.py` implements the `LLM` interface with one HTTP call per question, like the Together provider. It reads `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` and `OPENROUTER_BASE_URL` from the environment (not from `.env`).
 
+# The LLM service
+
+`service/app.py` is a small OpenAI-compatible API in front of the provider (`/v1/models`, `/v1/chat/completions`). It needs Docker and a filled-in `.env`.
+
+```bash
+docker compose up -d --build   # LLM service on http://localhost:8000 (API docs at /docs)
+docker compose down
+```
+
 # Tests
 
 ```bash
