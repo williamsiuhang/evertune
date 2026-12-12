@@ -37,6 +37,12 @@ def fake(monkeypatch):
     monkeypatch.setattr(service, "slots", asyncio.Semaphore(PARALLELISM))
     monkeypatch.setattr(service, "batch_slots", asyncio.Semaphore(PARALLELISM - service.CHAT_RESERVED))
     monkeypatch.setattr(service, "pending", 0)
+    fake.usage = []
+
+    async def save(*row):
+        fake.usage.append(row)
+
+    monkeypatch.setattr(service.usage, "save", save)
     return fake
 
 
@@ -120,3 +126,42 @@ def test_batch_is_refused_when_too_much_is_queued(fake, monkeypatch):
 
 def test_unknown_batch_is_404():
     assert client.get("/v1/batches/nope").status_code == 404
+
+
+# --- usage and metrics -----------------------------------------------------
+
+def test_every_call_is_saved_as_a_usage_record(fake):
+    client.post("/v1/chat/completions", headers={"Authorization": "Bearer acme"},
+                json={"messages": [{"role": "user", "content": "Best CRM?"}]})
+    (project, client_type, model, input_tokens, output_tokens, cost, latency, result), = fake.usage
+    assert (project, client_type, model, input_tokens, output_tokens, result) == ("acme", "chat", service.MODEL, 36, 5, "ok")
+    assert cost == pytest.approx((36 * 1 + 5 * 5) / 1_000_000) and latency >= 0
+
+
+def test_a_failed_call_is_saved_too(fake):
+    fake.error = httpx.ReadTimeout("slow")
+    client.post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "Best CRM?"}]})
+    assert [(row[0], row[1], row[3], row[4], row[7]) for row in fake.usage] == [("default", "chat", 0, 0, "ReadTimeout")]
+
+
+def test_batch_usage_is_recorded_under_the_callers_project(fake):
+    with TestClient(service.app) as live:
+        finished(live, live.post("/v1/batches", headers={"Authorization": "Bearer acme"},
+                                 json={"prompts": ["q"], "samples": 2}).json()["id"])
+    assert [(row[0], row[1]) for row in fake.usage] == [("acme", "batch")] * 2
+
+
+def test_project_usage_route(fake, monkeypatch):
+    async def summary(project):
+        return {"project": project, "requests": 2}
+
+    assert client.get("/v1/projects/acme/usage").status_code == 503   # no database configured
+    monkeypatch.setattr(service.usage, "summary", summary)
+    assert client.get("/v1/projects/acme/usage").json() == {"project": "acme", "requests": 2}
+
+
+def test_metrics_are_exposed(fake):
+    client.post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "Best CRM?"}]})
+    text = client.get("/metrics").text
+    assert 'llm_requests_total{client_type="chat",result="ok"}' in text
+    assert "llm_parallelism 64.0" in text and 'http_requests_total{route="/v1/chat/completions",status="200"}' in text

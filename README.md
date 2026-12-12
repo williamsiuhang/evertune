@@ -70,21 +70,39 @@ Discovery experiments live in `experiments/`; see issue #2 and `AGENTS.md`.
 
 `llm/openrouter.py` implements the `LLM` interface with one HTTP call per question, like the Together provider. It reads `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` and `OPENROUTER_BASE_URL` from the environment (not from `.env`).
 
-# The LLM service
+# The LLM service and demo stack
 
-`service/app.py` is a small API in front of the provider: OpenAI-compatible chat (`/v1/models`, `/v1/chat/completions`) and batches (`/v1/batches`). It needs Docker and a filled-in `.env`. The chat UI is Open WebUI, cut down to plain chat with no sign-in; every message is one paid request to the model.
+`service/app.py` is a small API in front of the provider: OpenAI-compatible chat, batches, usage and metrics. `docker compose` runs it with everything around it. It needs Docker and a filled-in `.env`.
 
 ```bash
-docker compose up -d --build   # chat UI on http://localhost:3000, LLM service on http://localhost:8000 (API docs at /docs)
-docker compose down
+docker compose up -d --build
+docker compose down          # add -v to also delete the stored chats and usage records
 ```
 
-A batch asks each prompt `samples` times and returns at once; poll it for progress and results. Batches share the provider's concurrency limit but leave 8 slots free for chat. They are kept in memory only.
+| What | Where | Notes |
+| --- | --- | --- |
+| Chat UI (Open WebUI) | http://localhost:3000 | Plain chat, no sign-in. Every message is one paid request |
+| LLM service | http://localhost:8000 | API docs at `/docs`, metrics at `/metrics` |
+| Grafana | http://localhost:3001 | Dashboard "LLM service", no sign-in |
+| Prometheus | http://localhost:9090 | Scrapes the service every 5 s |
+| Postgres | `localhost:5432` | Database, user and password are all `llm`; table `usage_records` |
+
+Routes:
+
+| Route | What it does |
+| --- | --- |
+| `GET /v1/models`, `POST /v1/chat/completions` | Chat. Sends the system message and the last user message; no streaming or memory |
+| `POST /v1/batches`, `GET /v1/batches/{id}` | Asks each prompt `samples` times; returns at once, then poll. Kept in memory only |
+| `GET /v1/projects/{id}/usage` | Requests, tokens and computed cost for one project |
+| `GET /metrics` | Prometheus metrics |
+
+Chat and batch share the provider's concurrency limit of 64. Batch may hold at most 56 slots, so 8 are always free for chat. The project is whatever bearer token the caller sends (`default` if none); real auth is out of scope.
 
 ```bash
-curl -s localhost:8000/v1/batches -H 'Content-Type: application/json' \
+curl -s localhost:8000/v1/batches -H 'Authorization: Bearer acme' -H 'Content-Type: application/json' \
   -d '{"prompts": ["What is the best CRM for a small team?"], "samples": 3}'   # returns {"id": ...}
 curl -s localhost:8000/v1/batches/<id>
+curl -s localhost:8000/v1/projects/acme/usage
 ```
 
 # Tests

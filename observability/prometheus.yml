@@ -1,0 +1,7 @@
+# Prometheus scrapes the LLM service's /metrics endpoint.
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: llm-service
+    static_configs:
+      - targets: ["llm-service:8000"]

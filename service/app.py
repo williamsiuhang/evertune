@@ -12,22 +12,39 @@ memory, so they are lost when the service restarts.
 Both share one concurrency limit of parallelism(). Batch work may use all
 of it except a few slots kept free for chat, so a person is not left
 waiting behind a large batch.
+
+Every provider call is counted in Prometheus metrics (GET /metrics) and
+saved as a usage record (GET /v1/projects/{id}/usage). The project is the
+caller's bearer token; real auth is out of scope.
 """
 import asyncio
+import logging
 import os
 import time
 import uuid
+from contextlib import asynccontextmanager
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel
 
-from llm import OpenRouter
+from llm import LLM, OpenRouter
+from service import metrics, usage
 
 MODEL = os.getenv("OPENROUTER_MODEL", "anthropic/claude-haiku-4.5")
 
-app = FastAPI(title="LLM service")
+
+
+@asynccontextmanager
+async def lifespan(app):
+    await usage.connect()
+    yield
+
+
+app = FastAPI(title="LLM service", lifespan=lifespan)
 llm = OpenRouter()
+metrics.PARALLELISM.set(llm.parallelism())
 # At most parallelism() requests reach the provider at once; the rest wait here.
 slots = asyncio.Semaphore(llm.parallelism())
 # Batch work waits here first, which leaves CHAT_RESERVED slots that only chat can take.
@@ -58,22 +75,90 @@ class BatchRequest(BaseModel):
     temperature: float = 1.0
 
 
+def project_of(authorization: str | None) -> str:
+    return (authorization or "").removeprefix("Bearer ").strip() or "default"
+
+
+async def ask(client_type: str, project: str, system: str, question: str, temperature: float) -> LLM.SimpleResponse:
+    """One provider call under the concurrency limit, counted in the metrics and saved as a usage record."""
+    queued = time.perf_counter()
+    answer, result, started, latency = None, "ok", None, 0.0
+    if client_type == "batch":
+        await batch_slots.acquire()
+    try:
+        async with slots:
+            started = time.perf_counter()
+            metrics.QUEUE_WAIT.labels(client_type).observe(started - queued)
+            metrics.IN_FLIGHT.inc()
+            try:
+                answer = await llm.ask_generic_question(system, question, temperature)
+            except Exception as error:
+                result = type(error).__name__
+                raise
+            finally:
+                metrics.IN_FLIGHT.dec()
+                latency = time.perf_counter() - started
+    finally:
+        if client_type == "batch":
+            batch_slots.release()
+        if started is not None:   # the call was made, so it is counted even if it failed
+            await record(client_type, project, answer, result, latency)
+    return answer
+
+
+async def record(client_type: str, project: str, answer, result: str, latency: float):
+    input_tokens, output_tokens = (answer.input_tokens, answer.output_tokens) if answer else (0, 0)
+    cost = usage.cost_usd(MODEL, input_tokens, output_tokens)
+    metrics.REQUESTS.labels(client_type, result).inc()
+    metrics.LATENCY.labels(client_type).observe(latency)
+    metrics.TOKENS.labels("input").inc(input_tokens)
+    metrics.TOKENS.labels("output").inc(output_tokens)
+    metrics.COST.inc(cost)
+    try:
+        await usage.save(project, client_type, MODEL, input_tokens, output_tokens, cost, latency, result)
+    except Exception:   # a database problem must not fail a request that was already paid for
+        logging.getLogger(__name__).exception("could not save the usage record")
+
+
+@app.middleware("http")
+async def count_http_requests(request: Request, call_next):
+    started = time.perf_counter()
+    response = await call_next(request)
+    route = request.scope.get("route")
+    path = route.path if route else "unmatched"
+    metrics.HTTP_REQUESTS.labels(path, response.status_code).inc()
+    metrics.HTTP_LATENCY.labels(path).observe(time.perf_counter() - started)
+    return response
+
+
+@app.get("/metrics")
+def prometheus_metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
+@app.get("/v1/projects/{project_id}/usage")
+async def project_usage(project_id: str):
+    summary = await usage.summary(project_id)
+    if summary is None:
+        raise HTTPException(503, "usage storage is not configured")
+    return summary
+
+
 @app.get("/v1/models")
 def models():
     return {"object": "list", "data": [{"id": MODEL, "object": "model", "owned_by": "openrouter"}]}
 
 
 @app.post("/v1/chat/completions")
-async def chat(request: ChatRequest):
+async def chat(request: ChatRequest, authorization: str | None = Header(None)):
     system = next((m.content for m in request.messages if m.role == "system"), "")
     question = next((m.content for m in reversed(request.messages) if m.role == "user"), "")
     if not question.strip():
         raise HTTPException(400, "no user message")
-    async with slots:
-        try:
-            answer = await llm.ask_generic_question(system, question, request.temperature)
-        except httpx.HTTPError as error:
-            raise HTTPException(502, f"provider error: {type(error).__name__}")
+    try:
+        answer = await ask("chat", project_of(authorization), system, question, request.temperature)
+    except httpx.HTTPError as error:
+        raise HTTPException(502, f"provider error: {type(error).__name__}")
     return {
         "id": f"chatcmpl-{uuid.uuid4().hex}",
         "object": "chat.completion",
@@ -89,7 +174,7 @@ async def chat(request: ChatRequest):
 
 
 @app.post("/v1/batches", status_code=202)
-async def create_batch(request: BatchRequest):
+async def create_batch(request: BatchRequest, authorization: str | None = Header(None)):
     global pending
     total = len(request.prompts) * request.samples
     if total < 1:
@@ -97,9 +182,10 @@ async def create_batch(request: BatchRequest):
     if pending + total > MAX_PENDING:
         raise HTTPException(429, "too much batch work is queued; try again later")
     pending += total
+    metrics.BATCH_PENDING.set(pending)
     batch = {"id": uuid.uuid4().hex, "status": "running", "total": total, "completed": 0, "failed": 0, "results": []}
     batches[batch["id"]] = batch
-    task = asyncio.create_task(run_batch(batch, request))
+    task = asyncio.create_task(run_batch(batch, request, project_of(authorization)))
     running.add(task)
     task.add_done_callback(running.discard)
     return {"id": batch["id"], "status": batch["status"], "total": total}
@@ -112,13 +198,12 @@ def get_batch(batch_id: str):
     return batches[batch_id]
 
 
-async def run_batch(batch: dict, request: BatchRequest):
-    async def ask(prompt: str, sample: int):
+async def run_batch(batch: dict, request: BatchRequest, project: str):
+    async def one(prompt: str, sample: int):
         global pending
         result = {"prompt": prompt, "sample": sample}
         try:
-            async with batch_slots, slots:
-                answer = await llm.ask_generic_question(request.system_prompt, prompt, request.temperature)
+            answer = await ask("batch", project, request.system_prompt, prompt, request.temperature)
             result |= {"answer": answer.answer, "input_tokens": answer.input_tokens, "output_tokens": answer.output_tokens}
             batch["completed"] += 1
         except Exception as error:  # one failed request must not stop the rest of the batch
@@ -126,6 +211,7 @@ async def run_batch(batch: dict, request: BatchRequest):
             batch["failed"] += 1
         batch["results"].append(result)
         pending -= 1
+        metrics.BATCH_PENDING.set(pending)
 
-    await asyncio.gather(*(ask(prompt, sample) for prompt in request.prompts for sample in range(request.samples)))
+    await asyncio.gather(*(one(prompt, sample) for prompt in request.prompts for sample in range(request.samples)))
     batch["status"] = "done"
