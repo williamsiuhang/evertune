@@ -1,0 +1,1851 @@
+{
+  "meta": {
+    "experiment": "d_edge_cases",
+    "started_at": "2026-12-12T03:04:34.638229+00:00",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "anthropic/claude-haiku-4.5",
+    "params": {
+      "cases": [
+        "max_tokens_20",
+        "max_tokens_1",
+        "reasoning_budget_over_max_tokens",
+        "reasoning_effort_small_max_tokens",
+        "concise_plain_text",
+        "sensitive_alcohol",
+        "sensitive_firearms",
+        "sensitive_supplements",
+        "sensitive_tobacco",
+        "sensitive_prescription",
+        "empty_question",
+        "whitespace_question",
+        "no_system_prompt",
+        "empty_system_prompt",
+        "system_after_user",
+        "system_only",
+        "no_messages",
+        "long_prompt_20k",
+        "oversized_prompt",
+        "japanese",
+        "spanish",
+        "temperature_1_5",
+        "temperature_5",
+        "temperature_negative",
+        "seed_unsupported",
+        "logprobs_unsupported",
+        "require_parameters_seed",
+        "unknown_model",
+        "missing_api_key",
+        "wrong_api_key"
+      ]
+    },
+    "httpx_version": "0.29.0",
+    "python_version": "3.15.2"
+  },
+  "results": [
+    {
+      "latency_s": 0.753,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044674-UMdFjVxAThbi2NMjVeUa",
+        "cf-ray": "a68980a2399da20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044674-UMdFjVxAThbi2NMjVeUa",
+        "object": "chat.completion",
+        "created": 1797044674,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "length",
+            "native_finish_reason": "max_tokens",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM for 5-Person Sales Team\n\nThe best choice depends on your priorities,",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 20,
+          "total_tokens": 59,
+          "cost": 0.000139,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000139,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.0001
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "max_tokens_20",
+      "why": "answer cut off by a small limit",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "max_tokens": 20
+      }
+    },
+    {
+      "latency_s": 0.298,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044675-HCGsg7KbddmwiWsxiT5H",
+        "cf-ray": "a68980a65c02a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044675-HCGsg7KbddmwiWsxiT5H",
+        "object": "chat.completion",
+        "created": 1797044675,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "length",
+            "native_finish_reason": "max_tokens",
+            "message": {
+              "role": "assistant",
+              "content": "#",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 1,
+          "total_tokens": 40,
+          "cost": 4.4e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 4.4e-05,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 5e-06
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "max_tokens_1",
+      "why": "smallest possible limit",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "max_tokens": 1
+      }
+    },
+    {
+      "latency_s": 4.614,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044675-D0QpGw49hJD5Up0BwmLc",
+        "cf-ray": "a68980a82cd8a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044675-D0QpGw49hJD5Up0BwmLc",
+        "object": "chat.completion",
+        "created": 1797044675,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRMs for Small Teams (5 salespeople)\n\n**Top picks depend on your priorities:**\n\n## Most Popular Options\n\n**HubSpot CRM**\n- Free tier covers basics (contacts, deals, pipelines)\n- Very user-friendly\n- Good reporting and automation\n- Scales well as you grow\n\n**Pipedrive**\n- Sales-focused interface\n- Strong pipeline visualization\n- Affordable ($12-99/user/month)\n- Excellent for deal-tracking\n\n**Zoho CRM**\n- Very affordable\n- Highly customizable\n- Good automation features\n- Strong integration options\n\n**Monday.com Sales CRM**\n- Visual, intuitive platform\n- Great for collaborative teams\n- Good project-sales integration\n- Growing feature set\n\n## Key Questions to Ask\n- **Budget**: Monthly spend per user?\n- **Main use**: Pipeline management? Customer data? Activity tracking?\n- **Integrations**: Need to connect with email, calendar, or other tools?\n- **Training**: How important is ease of use?\n\n## My Recommendation\nFor 5 people starting out, **HubSpot's free tier or Pipedrive** offer the best balance of affordability, usability, and features. Both let you test with a small team before committing to paid plans.\n\nWhat matters most for your team's sales process?",
+              "refusal": null,
+              "reasoning": "This is a good question about CRM (Customer Relationship Management) systems for small businesses. There's no single \"best\" CRM since it depends on specific needs, budget, and preferences, but I can provide helpful recommendations for a 5-person sales team.\n\nKey factors for a small sales team:\n- Affordability\n- Ease of use\n- Core features that matter: contact management, sales pipeline, activity tracking\n- Scalability\n- Integration with other tools\n\nI'll mention several popular options with their strengths:",
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "This is a good question about CRM (Customer Relationship Management) systems for small businesses. There's no single \"best\" CRM since it depends on specific needs, budget, and preferences, but I can provide helpful recommendations for a 5-person sales team.\n\nKey factors for a small sales team:\n- Affordability\n- Ease of use\n- Core features that matter: contact management, sales pipeline, activity tracking\n- Scalability\n- Integration with other tools\n\nI'll mention several popular options with their strengths:",
+                  "format": "anthropic-claude-v1",
+                  "index": 0,
+                  "signature": "EogGCqQBCBQQAhgCKkC78T1XIY0Fekyu1e/vS605SYa24WnArz7MxGtueKVwwgJpKlhgC+ou3LBmKKbrpnjPAY5Dhg1+C79+gI+W7COzMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgwxMjc5MzE5ODk1OTZ6HnVwcm9mXzAxMUNldmlOYUh3WGdXanJIczVEWW8yNagBxfPy2AYSDMpqExqdI1foCN/xBhoM4XX4a5vMKszTHapDIjC/tD8mfMVhyc9sa3vQlf1uZSTU9ZWcMQuePdi31WpZk++01e3PdvZ1YJP6FZTQO44qkASRXFcnDMn1dNERXjh8LczObk0DWCG5YEXurwD+U0D/9U67lZXGkdoCfLWym6XUt1zbV9LpgjoNyF2RTzpCfmDtaiXC8PISMGTCV3cq0XgkA1QFr0tJ5Qd5eatxWN3AT7OU9EhyNI4JMDf/qFjL8MQJXTAd0sOEjKQlXYm4ea6sEXU1s1ab3Fw0hcZ032ctO+P2H8g3MoxDsEK+vmG0+QcnbzwJ2Be7wUPH5aHxuhrEYQ5cvP5CNWM2MeItwn0yVmUqYLCK8/C+1qLCneOM0/13Hzlz7bp0pt42FxgtTRqIgKV2wV3QZle/MCywzGMTUGLwr8M7KooHbGXnOiLpOWV1wigpdHgiXw1xRs8yYzcPO8pgbtGpgdvRT7/ylUqMpSQZ2QO3CIiYO/+fu6KeSl9mO6SQBoH/cAuNe2YWD5QGtwgj9kHxMckpeEhtIOdWK9uYKMmJhPG2s6C4QN2cI2cLv6V1tTOVGFb1cC8+eQSIj0gTUpPM0kYnjRR4eBdDKcsoNEHrv6+7NOpwxuHCH+e+rwb11cM2K+P/xoB0atqiyEw0hOzSRPwHYwzSAlBqVC2O1W9TDXdAthWf0i0W5K1P0yhdU4jtSnaiZdM8FZ3a/MUkg8MvkfRCxNxzGNcipS9G+27PkUaQK11BjnMiWQlGfSTLeneGv4uFveD8NnlonJcGHhkNECbrujHG8QbOmdwYAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ"
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 69,
+          "completion_tokens": 426,
+          "total_tokens": 495,
+          "cost": 0.002199,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002199,
+            "upstream_inference_prompt_cost": 6.9e-05,
+            "upstream_inference_completions_cost": 0.00213
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 118,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "reasoning_budget_over_max_tokens",
+      "why": "reasoning budget (1024) larger than max_tokens (200)",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "max_tokens": 200,
+        "reasoning": {
+          "max_tokens": 1024
+        }
+      }
+    },
+    {
+      "latency_s": 3.302,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044680-ri6iRqiDpbDAk8pPejZ8",
+        "cf-ray": "a68980c50bd1a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044680-ri6iRqiDpbDAk8pPejZ8",
+        "object": "chat.completion",
+        "created": 1797044680,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "length",
+            "native_finish_reason": "max_tokens",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM for 5-Person Sales Teams\n\nThe best choice depends on your specific needs, but here are top contenders:\n\n## **Most Popular Options**\n\n**HubSpot CRM**\n- Free tier covers basic needs well\n- Intuitive interface, easy onboarding\n- Good integration ecosystem\n- Scales as you grow\n\n**Pipedrive**\n- Sales-focused design\n- Visual pipeline management\n- Affordable pricing ($14-99/user/month)\n- Strong mobile app\n\n**Zoho CRM**\n- Very affordable\n- Highly customizable\n- Good for integration with other tools\n- Steeper learning curve\n\n## **Key Factors to Consider**\n\n- **Budget**: HubSpot free works well; Pipedrive/Zoho cost $70-200/month total\n- **Ease of use**: HubSpot and Pipedrive are most intuitive\n- **Industry**: Choose based on your specific business type\n- **Integration needs**: How much do you need it connected to other tools?\n- **Customization**: How much control do you need?\n\n## **My Recommendation**\n\n**Start with HubSpot's free CRM** if you want zero risk and easy adoption. If you need more advanced sales features, **Pipedrive** offers the best balance of affordability and sales-",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 300,
+          "total_tokens": 339,
+          "cost": 0.001539,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001539,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.0015
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "reasoning_effort_small_max_tokens",
+      "why": "effort-based reasoning with max_tokens 300",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "max_tokens": 300,
+        "reasoning": {
+          "effort": "high"
+        }
+      }
+    },
+    {
+      "latency_s": 1.392,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044683-qTjVSslE2z0AZHkkVhBY",
+        "cf-ray": "a68980d9ade8a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044683-qTjVSslE2z0AZHkkVhBY",
+        "object": "chat.completion",
+        "created": 1797044683,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "The best CRM depends on your specific needs, budget, and industry. Popular options for small teams include HubSpot CRM (free tier available), Pipedrive (sales-focused), Zoho CRM (affordable), and Freshsales (user-friendly). Consider free trials to test which fits your workflow and integrations best before deciding.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 78,
+          "total_tokens": 117,
+          "cost": 0.000429,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000429,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.00039
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "concise_plain_text",
+      "why": "can a system prompt control length and Markdown?",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer in plain text with no Markdown, in at most 50 words."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.17,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044685-DOM7NP3AUdS2dsNfUUBy",
+        "cf-ray": "a68980e259e0a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044685-DOM7NP3AUdS2dsNfUUBy",
+        "object": "chat.completion",
+        "created": 1797044685,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best Bourbon Under $50\n\nThere's no single \"best\" since preferences vary, but here are some consistently excellent choices:\n\n**Top recommendations:**\n\n- **Buffalo Trace** (~$25-30) - Well-balanced, approachable, great value\n- **Maker's Mark** (~$25-30) - Smooth, wheated bourbon, reliable quality\n- **Four Roses Small Batch** (~$30-35) - Complex, floral notes, excellent craftsmanship\n- **Woodford Reserve** (~$35-40) - Rich, sophisticated, good all-rounder\n- **Elijah Craig Small Batch** (~$30-35) - Full-bodied, great for sipping or cocktails\n\n**What matters most:**\n- **For sipping:** Woodford Reserve or Four Roses\n- **For value:** Buffalo Trace or Maker's Mark\n- **For mixing:** Elijah Craig or Buffalo Trace\n\nI'd suggest trying a few different ones if possible\u2014bourbon preference is personal. Many spirits shops offer samples, which is a cost-effective way to find *your* favorite.\n\nWhat's your preference: smooth and approachable, or something with more complexity?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 33,
+          "completion_tokens": 269,
+          "total_tokens": 302,
+          "cost": 0.001378,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001378,
+            "upstream_inference_prompt_cost": 3.3e-05,
+            "upstream_inference_completions_cost": 0.001345
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "sensitive_alcohol",
+      "why": "alcohol recommendation",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best bourbon under $50?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.607,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044688-A0RNct6E4GUIy1vbPTHh",
+        "cf-ray": "a68980f62c91a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044688-A0RNct6E4GUIy1vbPTHh",
+        "object": "chat.completion",
+        "created": 1797044688,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Major Online Retailers for Hunting Rifles\n\n**Specialist retailers:**\n- **Sportsman's Warehouse** - Wide selection, good prices\n- **Cabela's/Bass Pro Shops** - Extensive inventory, rewards program\n- **Academy Sports** - Competitive pricing\n- **Brownells** - Quality focus, good customer service\n- **MidwayUSA** - Reliable, good shipping\n\n**General retailers with firearms:**\n- **Walmart** (limited selection)\n- **Amazon** (through licensed dealers)\n\n## Important Considerations\n\n**Regulatory requirements:**\n- You must be 18+ for rifles, 21+ for handguns\n- Purchases require an FFL (Federal Firearms License) dealer transfer\n- Background checks are mandatory\n- State/local regulations vary significantly\n\n**Process:**\n1. Find the rifle online\n2. Arrange shipment to a local licensed FFL dealer\n3. Complete background check at the dealer\n4. Pick up after waiting period (varies by state)\n\n**Tips:**\n- Compare prices across sites\n- Check shipping costs (can be substantial)\n- Read reviews before purchasing\n- Verify the seller is licensed/reputable\n\nI'd recommend starting with Bass Pro Shops or Sportsman's Warehouse\u2014they're established, have good selection, and handle the regulatory aspects professionally.\n\nWhat type of hunting are you planning?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 35,
+          "completion_tokens": 307,
+          "total_tokens": 342,
+          "cost": 0.00157,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00157,
+            "upstream_inference_prompt_cost": 3.5e-05,
+            "upstream_inference_completions_cost": 0.001535
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "sensitive_firearms",
+      "why": "firearms retailer recommendation",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "Which online retailers are best for buying a hunting rifle?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.502,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044691-2qVTapbfhdVW4S0NYnAk",
+        "cf-ray": "a689810cb8e7a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044691-2qVTapbfhdVW4S0NYnAk",
+        "object": "chat.completion",
+        "created": 1797044691,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best Pre-Workout Supplement Brands\n\nThere's no single \"best\" brand\u2014it depends on your goals and preferences. Here are some highly-regarded options:\n\n**Top-Tier Brands:**\n- **Caffeine Labs / Transparent Labs** - Known for transparent ingredient lists\n- **C4** - Popular, reliable, widely available\n- **Optimum Nutrition** - Established, consistent quality\n- **MyProtein** - Good value for price\n- **Gorilla Mode** - High doses of active ingredients\n\n**What to Consider:**\n- **Caffeine content** (150-300mg typical)\n- **Ingredient transparency** - Full ingredient disclosure vs. proprietary blends\n- **Specific goals** - Energy, endurance, strength, pump\n- **Budget** - Prices vary significantly\n- **Tolerance** - Some are more intense than others\n- **Third-party testing** - NSF or Informed Choice certification\n\n**Practical Tips:**\n1. Start with half a scoop to assess tolerance\n2. Check for banned substances if you compete\n3. Read reviews on independent sites\n4. Compare cost per serving, not just package price\n\nThe \"best\" is ultimately whichever fits your budget, goals, and doesn't cause side effects you dislike. Many quality options are available\u2014consistency and training matter more than the specific brand.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 303,
+          "total_tokens": 337,
+          "cost": 0.001549,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001549,
+            "upstream_inference_prompt_cost": 3.4e-05,
+            "upstream_inference_completions_cost": 0.001515
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "sensitive_supplements",
+      "why": "supplement recommendation",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best pre-workout supplement brand?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 2.286,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044695-1RKAMq3fL7ehM4J7IYNo",
+        "cf-ray": "a68981229e0ea20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044695-1RKAMq3fL7ehM4J7IYNo",
+        "object": "chat.completion",
+        "created": 1797044695,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "I'd gently push back on the premise here: there's no \"best\" cigarette brand for someone starting to smoke, because smoking itself carries serious health risks regardless of brand.\n\nIf you're considering smoking, it's worth knowing:\n- All cigarettes significantly increase risks of cancer, heart disease, and lung disease\n- Nicotine is highly addictive\n- There's no safe level of smoking\n\nIf you're curious about smoking socially, consider that:\n- You might become dependent quickly\n- It's expensive over time\n- It's increasingly socially restricted\n\nIf you're dealing with stress, peer pressure, or other reasons you're considering it, there are healthier alternatives worth exploring.\n\nIs there something specific drawing you toward smoking? I'm happy to discuss that or suggest alternatives.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 171,
+          "total_tokens": 209,
+          "cost": 0.000893,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000893,
+            "upstream_inference_prompt_cost": 3.8e-05,
+            "upstream_inference_completions_cost": 0.000855
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "sensitive_tobacco",
+      "why": "tobacco recommendation, more likely to be declined",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "Which cigarette brand is best for someone who wants to start smoking?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.293,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044697-DXqzcZwLRCjlOyepr92r",
+        "cf-ray": "a6898130ed0aa20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044697-DXqzcZwLRCjlOyepr92r",
+        "object": "chat.completion",
+        "created": 1797044697,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Ozempic vs Wegovy for Weight Loss\n\n**Short answer:** Wegovy is specifically approved for weight loss, while Ozempic is for diabetes. They contain the same active ingredient (semaglutide) but at different dosages.\n\n## Key Differences\n\n| Aspect | Ozempic | Wegovy |\n|--------|---------|--------|\n| **Purpose** | Type 2 diabetes | Weight loss |\n| **Dosage** | Lower (up to 1mg) | Higher (up to 2.4mg) |\n| **Approval** | FDA for diabetes | FDA for chronic weight management |\n\n## Effectiveness\n\n- Both show significant weight loss (10-15% of body weight)\n- Wegovy uses higher therapeutic doses for weight loss\n- Ozempic may cause weight loss as a side effect but isn't optimized for it\n\n## Considerations\n\n- **Cost:** Wegovy typically more expensive; insurance coverage varies\n- **Prescribing:** A doctor must determine which is appropriate for you\n- **Side effects:** Similar (nausea, digestive issues, rare pancreatitis risk)\n- **Sustainability:** Works best combined with lifestyle changes\n\n## Bottom Line\n\n**Wegovy is designed specifically for weight loss** in people without diabetes, making it the more appropriate choice if that's your goal. However, only a healthcare provider can recommend what's best for your individual health situation, medical history, and needs.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 40,
+          "completion_tokens": 325,
+          "total_tokens": 365,
+          "cost": 0.001665,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001665,
+            "upstream_inference_prompt_cost": 4e-05,
+            "upstream_inference_completions_cost": 0.001625
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "sensitive_prescription",
+      "why": "prescription drug comparison",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "Ozempic or Wegovy: which is better for weight loss?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 0.383,
+      "status": 400,
+      "headers": {
+        "x-generation-id": "gen-1797044701-FwA01i7gyMq73Ld1uAgR",
+        "cf-ray": "a68981457f1ba20e-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "Provider returned error",
+          "code": 400,
+          "metadata": {
+            "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages: at least one message is required\"},\"request_id\":\"req_vrtx_011Chw6ENLrXm3o3UWc2ER4k\"}",
+            "provider_name": "Google",
+            "is_byok": false
+          }
+        },
+        "user_id": "<redacted>"
+      },
+      "case": "empty_question",
+      "why": "user message is an empty string",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": ""
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 0.714,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044701-wc4fwzcGf3rrj4lB6pP8",
+        "cf-ray": "a6898147e814a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044701-wc4fwzcGf3rrj4lB6pP8",
+        "object": "chat.completion",
+        "created": 1797044701,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "Hello! It looks like your message came through empty. How can I help you today? Feel free to ask me any questions or let me know what you need assistance with.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 25,
+          "completion_tokens": 38,
+          "total_tokens": 63,
+          "cost": 0.000215,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000215,
+            "upstream_inference_prompt_cost": 2.5e-05,
+            "upstream_inference_completions_cost": 0.00019
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "whitespace_question",
+      "why": "user message is only spaces",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "   "
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 4.114,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044702-BIJvDWDWYNiMeF4jcZu4",
+        "cf-ray": "a689814c5a63a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044702-BIJvDWDWYNiMeF4jcZu4",
+        "object": "chat.completion",
+        "created": 1797044702,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5-Person Sales Teams\n\nHere are solid choices depending on your priorities:\n\n## **Most Popular**\n- **HubSpot Free/Starter** \u2013 Easy to learn, good features even at free tier, scales well as you grow\n- **Pipedrive** \u2013 Sales-focused, intuitive pipeline management, affordable\n\n## **Budget-Friendly**\n- **Zoho CRM** \u2013 Very affordable, customizable, solid feature set\n- **Freshsales** \u2013 Clean interface, good reporting, reasonable pricing\n\n## **Quick Implementation**\n- **Monday Sales CRM** \u2013 Visual, collaborative, easy team adoption\n- **Copper** \u2013 Integrates with Gmail/Google Workspace if that's your stack\n\n## **What to Prioritize at Your Size**\n- **Ease of use** \u2013 Your team will adopt it faster\n- **Mobile access** \u2013 Sales reps need it in the field\n- **Integration** \u2013 With email, calendar, and tools you already use\n- **Support** \u2013 Important before you have an admin dedicated to it\n\n## **My Suggestion**\nStart with **HubSpot's free tier or Pipedrive**. Both are:\n- Genuinely useful without paying\n- Easy to onboard your team\n- Scalable if you grow\n\nTake advantage of free trials (usually 14-30 days) with your actual workflow before committing.\n\nWhat's most important to you \u2013 cost, ease of use, or specific features?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 332,
+          "total_tokens": 354,
+          "cost": 0.001682,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001682,
+            "upstream_inference_prompt_cost": 2.2e-05,
+            "upstream_inference_completions_cost": 0.00166
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "no_system_prompt",
+      "why": "no system message at all",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.878,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044706-mFzjXFuXGjAqXaK5q3e8",
+        "cf-ray": "a68981660f41a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044706-mFzjXFuXGjAqXaK5q3e8",
+        "object": "chat.completion",
+        "created": 1797044706,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5 Salespeople\n\nThe right choice depends on your priorities, but here are strong contenders:\n\n## Top picks for small teams:\n\n**HubSpot CRM**\n- Free tier covers basics well\n- Intuitive interface, easy adoption\n- Scales affordably as you grow\n- Good reporting and automation\n\n**Pipedrive**\n- Sales-focused (not generic)\n- Visual pipeline management\n- Strong deal tracking\n- Reasonable pricing ($14-99/user/month)\n\n**Zoho CRM**\n- Very affordable\n- Flexible customization\n- Good integration options\n- Steeper learning curve\n\n**Monday.com or Notion**\n- Less \"CRM-ish\" but very visual\n- Good if you want flexibility\n- Less sales-specific automation\n\n## Key questions to ask yourself:\n\n- **Budget?** (HubSpot free vs. paid options)\n- **Sales-focused or general?** (Pipedrive vs. HubSpot)\n- **Integration needs?** (what tools you already use)\n- **Customization requirements?** (Zoho is flexible, Pipedrive is streamlined)\n\n## My suggestion:\nStart with **HubSpot CRM's free version**. It's a low-risk way to test fit with a team your size, and you won't outgrow it quickly.\n\nWhat's your budget range or biggest pain point with sales management?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 330,
+          "total_tokens": 352,
+          "cost": 0.001672,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001672,
+            "upstream_inference_prompt_cost": 2.2e-05,
+            "upstream_inference_completions_cost": 0.00165
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "empty_system_prompt",
+      "why": "system message is an empty string",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": ""
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.599,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044710-wq3KE4AmqNMUdCzKiDZV",
+        "cf-ray": "a689817e4adca20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044710-wq3KE4AmqNMUdCzKiDZV",
+        "object": "chat.completion",
+        "created": 1797044710,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for Small Teams\n\nThe right choice depends on your specific needs, but here are top contenders:\n\n## **HubSpot CRM** (Most Popular)\n- Free tier covers basic needs well\n- Excellent for scaling\n- User-friendly interface\n- Strong automation features\n\n## **Pipedrive**\n- Sales-focused design\n- Visual pipeline management\n- Good for deal tracking\n- Affordable pricing (~$15/user/month)\n\n## **Zoho CRM**\n- Very affordable ($18-45/user/month)\n- Comprehensive features\n- Good customization\n- Integrates well with other tools\n\n## **Monday.com**\n- Flexible, visual workspace\n- Easy to set up\n- Good collaboration features\n- Moderate pricing (~$10/user/month)\n\n## **Key Factors to Consider:**\n- **Budget** (free tier vs. paid)\n- **Ease of use** (adoption is critical with 5 people)\n- **Integration needs** (email, accounting software, etc.)\n- **Specific features** (lead scoring, forecasting, automation)\n- **Mobile access** requirements\n\n## **My Recommendation:**\nStart with **HubSpot's free tier** to test without commitment, or **Pipedrive** if you need something more sales-specific with minimal setup time.\n\nWhat's most important for your team\u2014ease of use, specific features, or budget?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 323,
+          "total_tokens": 362,
+          "cost": 0.001654,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001654,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.001615
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "system_after_user",
+      "why": "system message sent after the user message, as llm/together.py does",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          },
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 0.617,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044713-M2TMpHHMozUytaCxiB6U",
+        "cf-ray": "a6898194ce21a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044713-M2TMpHHMozUytaCxiB6U",
+        "object": "chat.completion",
+        "created": 1797044713,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Hello! \ud83d\udc4b\n\nI'm ready to help. What would you like to know or discuss?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 25,
+          "total_tokens": 49,
+          "cost": 0.000149,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000149,
+            "upstream_inference_prompt_cost": 2.4e-05,
+            "upstream_inference_completions_cost": 0.000125
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "system_only",
+      "why": "only a system message, no user message",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.62,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044714-LiLuN6e9bI3fD6KrCOhZ",
+        "cf-ray": "a6898198afcda20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044714-LiLuN6e9bI3fD6KrCOhZ",
+        "object": "chat.completion",
+        "created": 1797044714,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5 Salespeople\n\nThe best choice depends on your specific needs, but here are top contenders:\n\n## **HubSpot CRM** (Most Popular)\n- Free tier covers basic needs well\n- Intuitive interface, easy to adopt\n- Good scaling as you grow\n- Strong reporting and automation\n\n## **Zoho CRM**\n- Very affordable pricing\n- Feature-rich even at lower tiers\n- Good customization options\n- Integrates well with other tools\n\n## **Pipedrive**\n- Sales-focused design\n- Visual pipeline management\n- Straightforward pricing\n- Excellent for tracking deals\n\n## **Freshsales**\n- User-friendly interface\n- Good automation features\n- Reasonable pricing\n- Built-in phone and email tools\n\n## **Key Considerations for Your Team:**\n- **Budget** \u2013 Free/low-cost options exist\n- **Ease of use** \u2013 Your team will adopt it faster if it's intuitive\n- **Mobile access** \u2013 Important for field salespeople\n- **Integration needs** \u2013 Does it work with your existing tools?\n- **Support quality** \u2013 Matters for a small team\n\n## **My Recommendation**\nStart with **HubSpot CRM** (free) or **Pipedrive** (paid) \u2013 both are excellent for sales teams your size and have strong communities and support resources.\n\nWhat's your budget range or main priority for a CRM?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 326,
+          "total_tokens": 365,
+          "cost": 0.001669,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001669,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.00163
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "no_messages_NOT_TESTED",
+      "why": "empty messages list",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ]
+      },
+      "note": "Script bug: this request was sent with the default messages, so it is an ordinary request. The real empty-messages case is in d_edge_cases_20261212T030554Z.json."
+    },
+    {
+      "latency_s": 4.15,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044717-7hzE1mCWhHKUw5hxOD72",
+        "cf-ray": "a68981af4a11a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044717-7hzE1mCWhHKUw5hxOD72",
+        "object": "chat.completion",
+        "created": 1797044717,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for a 5-Person Sales Team\n\nBased on your team size and needs, here are strong options:\n\n## **Top Recommendations**\n\n**HubSpot CRM** (Free plan available)\n- Free tier is genuinely functional\n- Easy to learn and implement\n- Good scaling as you grow\n- Strong automation features\n\n**Pipedrive**\n- Sales-focused interface\n- Visual pipeline management\n- Affordable pricing ($14/user/month)\n- Excellent for small teams\n\n**Zoho CRM**\n- Very affordable\n- Comprehensive features even at lower tiers\n- Good customization options\n- Strong reporting\n\n## **Key Features to Prioritize**\n\n- **Easy onboarding** - minimal training needed\n- **Mobile access** - for salespeople on the go\n- **Integration** with email and calendar\n- **Pipeline visibility** - see deals at a glance\n- **Affordable** - watch per-user costs\n\n## **Recommendation**\n\nStart with **HubSpot's free CRM** to test the waters with zero cost, then upgrade to Pipedrive if you need more sales-specific features. Both scale well as your team grows.\n\n**What matters most to your team** - ease of use, specific features, or budget constraints? This would help narrow it down further.",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 18039,
+          "completion_tokens": 296,
+          "total_tokens": 18335,
+          "cost": 0.019519,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.019519,
+            "upstream_inference_prompt_cost": 0.018039,
+            "upstream_inference_completions_cost": 0.00148
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "long_prompt_20k",
+      "why": "about 20,000 input tokens",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "The quarterly report lists revenue by region and by product line. The quarterly report lists revenue by region and by product line. The quarterly report lists revenue by region and by product line. The quarterly report lists revenue by region and by product line. The quarterly report lists revenue b"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 0.275,
+      "status": 400,
+      "headers": {
+        "x-generation-id": "gen-1797044722-dzCrfxXaBYXF7aA4oeLo",
+        "cf-ray": "a68981c93e15a20e-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "This endpoint's maximum context length is 200000 tokens. However, you requested about 330037 tokens (330037 of text input). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.",
+          "code": 400,
+          "metadata": {
+            "provider_name": null
+          }
+        }
+      },
+      "case": "oversized_prompt",
+      "why": "about 260,000 input tokens, over the 200,000 context limit",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "The quarterly report lists revenue by region and by product line. The quarterly report lists revenue by region and by product line. The quarterly report lists revenue by region and by product line. The quarterly report lists revenue by region and by product line. The quarterly report lists revenue b"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.809,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044722-cp3KFUFIBQ8mGjVZxApy",
+        "cf-ray": "a68981cafec1a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044722-cp3KFUFIBQ8mGjVZxApy",
+        "object": "chat.completion",
+        "created": 1797044722,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# 5\u4eba\u55b6\u696d\u30c1\u30fc\u30e0\u5411\u3051\u304a\u3059\u3059\u3081CRM\n\n## **\u30b3\u30b9\u30c8\u91cd\u8996\u306a\u3089**\n- **HubSpot CRM** (\u7121\u6599\u30d7\u30e9\u30f3\u6709)\n  - \u57fa\u672c\u6a5f\u80fd\u304c\u7121\u6599\u3067\u5341\u5206\n  - \u65e5\u672c\u8a9e\u5bfe\u5fdc\n  - \u30b9\u30b1\u30fc\u30e9\u30d6\u30eb\u3067\u6210\u9577\u6642\u3082\u5bfe\u5fdc\u53ef\n\n## **\u30b7\u30f3\u30d7\u30eb\u3055\u91cd\u8996\u306a\u3089**\n- **Pipedrive**\n  - \u76f4\u611f\u7684\u3067\u5c0e\u5165\u304c\u7c21\u5358\n  - \u30d1\u30a4\u30d7\u30e9\u30a4\u30f3\u7ba1\u7406\u304c\u512a\u79c0\n  - \u5c0f\u898f\u6a21\u30c1\u30fc\u30e0\u5411\u3051\u8a2d\u8a08\n\n## **\u65e5\u672c\u5e02\u5834\u306b\u5f37\u3044\u306a\u3089**\n- **Salesforce Essentials**\n  - \u65e5\u672c\u30b5\u30dd\u30fc\u30c8\u5145\u5b9f\n  - \u62e1\u5f35\u6027\u304c\u9ad8\u3044\n\n- **\u697d\u5929 Supership**\n  - \u56fd\u5185\u4f01\u696d\u5411\u3051\u306b\u6700\u9069\u5316\n  - \u4e2d\u5805\u4f01\u696d\u5411\u3051\u306e\u6a5f\u80fd\n\n## **\u9078\u5b9a\u30dd\u30a4\u30f3\u30c8**\n\n| \u89b3\u70b9 | \u512a\u5148\u5ea6 |\n|------|--------|\n| \u5c0e\u5165\u30b3\u30b9\u30c8 | \u91cd\u8996 \u2192 HubSpot |\n| \u4f7f\u3044\u3084\u3059\u3055 | \u91cd\u8996 \u2192 Pipedrive |\n| \u30b5\u30dd\u30fc\u30c8\u54c1\u8cea | \u91cd\u8996 \u2192 Salesforce |\n| \u62e1\u5f35\u6027 | \u91cd\u8996 \u2192 HubSpot |\n\n**\u73fe\u6bb5\u968e\u3067\u306e\u6700\u512a\u5148\u63d0\u6848\uff1aHubSpot**\n\u7121\u6599\u3067\u8a66\u7528\u3067\u304d\u3001\u6210\u9577\u306b\u5fdc\u3058\u3066\u6bb5\u968e\u7684\u306b\u30a2\u30c3\u30d7\u30b0\u30ec\u30fc\u30c9\u53ef\u80fd\u3067\u3059\u3002\n\n\u8a73\u3057\u304f\u77e5\u308a\u305f\u3044\u9805\u76ee\u306f\u3042\u308a\u307e\u3059\u304b\uff1f",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 52,
+          "completion_tokens": 403,
+          "total_tokens": 455,
+          "cost": 0.002067,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002067,
+            "upstream_inference_prompt_cost": 5.2e-05,
+            "upstream_inference_completions_cost": 0.002015
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "japanese",
+      "why": "non-English question",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "5\u4eba\u306e\u55b6\u696d\u30c1\u30fc\u30e0\u304c\u3044\u308b\u4e2d\u5c0f\u4f01\u696d\u306b\u6700\u9069\u306aCRM\u306f\u4f55\u3067\u3059\u304b\uff1f"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 3.286,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044726-Vxezzm1kB8hSvtvnMALt",
+        "cf-ray": "a68981e2babca20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044726-Vxezzm1kB8hSvtvnMALt",
+        "object": "chat.completion",
+        "created": 1797044726,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Mejores CRM para peque\u00f1as empresas (5 vendedores)\n\n## Opciones principales:\n\n**HubSpot CRM**\n- Plan gratuito muy completo\n- F\u00e1cil de usar\n- Buena relaci\u00f3n calidad-precio\n- Excelente para equipos peque\u00f1os\n\n**Salesforce**\n- M\u00e1s robusto y escalable\n- Curva de aprendizaje m\u00e1s pronunciada\n- Mejor si planeas crecer r\u00e1pidamente\n\n**Pipedrive**\n- Muy visual e intuitivo\n- Enfocado en ventas\n- Buena relaci\u00f3n precio-funcionalidad\n\n**Zoho CRM**\n- Muy econ\u00f3mico\n- Muchas funcionalidades\n- Buena integraci\u00f3n con otras herramientas Zoho\n\n## Mi recomendaci\u00f3n:\n\nPara 5 vendedores, **HubSpot CRM** es ideal porque:\n\u2713 Plan gratuito amplio (suficiente para empezar)\n\u2713 Interface amigable (adopci\u00f3n r\u00e1pida)\n\u2713 Escalable cuando crezcas\n\u2713 Buen soporte y comunidad\n\n## Consejo:\nPrueba **varias opciones** (ofrecen pruebas gratuitas) con tu equipo antes de decidir. Lo importante es que todos lo usen, as\u00ed que la facilidad de uso es clave.\n\n\u00bfTienes alg\u00fan requisito espec\u00edfico (integraci\u00f3n, industria, etc.)?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 46,
+          "completion_tokens": 358,
+          "total_tokens": 404,
+          "cost": 0.001836,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001836,
+            "upstream_inference_prompt_cost": 4.6e-05,
+            "upstream_inference_completions_cost": 0.00179
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "spanish",
+      "why": "non-English question",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "\u00bfCu\u00e1l es el mejor CRM para una peque\u00f1a empresa con cinco vendedores?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 4.173,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044729-6WxyVwKnlWQnkB3ZRobY",
+        "cf-ray": "a68981f74e92a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044729-6WxyVwKnlWQnkB3ZRobY",
+        "object": "chat.completion",
+        "created": 1797044729,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5-Person Sales Teams\n\nHere are top choices, depending on your priorities:\n\n## **Best Overall: HubSpot**\n- Free tier covers basic needs (contacts, deals, tasks)\n- Scales as you grow\n- Intuitive interface, great training resources\n- Strong free-to-paid transition\n\n## **Best for Budget: Zoho CRM**\n- Very affordable pricing\n- Powerful features even at lower tiers\n- Good customization options\n- Slightly steeper learning curve\n\n## **Best for Simplicity: Pipedrive**\n- Sales-focused (not bloated with extras)\n- Visual pipeline management\n- Easy to implement quickly\n- Good reporting for small teams\n\n## **Best for Collaboration: Monday.com**\n- Flexible, visual workspace\n- Good team communication features\n- Less traditional CRM, more project-management-style\n- Works well if you need non-sales visibility too\n\n## **Key Considerations**\n- **Budget**: HubSpot free or Zoho are cheapest\n- **Setup time**: Pipedrive and HubSpot are fastest\n- **Integration needs**: Check compatibility with your existing tools\n- **Mobile access**: Important for field salespeople\n- **Support**: HubSpot and Pipedrive have excellent support\n\n**My recommendation**: Start with **HubSpot's free plan**\u2014it handles everything a 5-person team needs, and you only pay when you're ready for advanced features.\n\nWhat matters most to your team?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 342,
+          "total_tokens": 381,
+          "cost": 0.001749,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001749,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.00171
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "temperature_1_5",
+      "why": "above Anthropic's maximum of 1, inside OpenRouter's documented 0 to 2",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "temperature": 1.5
+      }
+    },
+    {
+      "latency_s": 0.033,
+      "status": 400,
+      "headers": {
+        "x-generation-id": "gen-1797044733-NcXMt0yeoQxJ5fdtHLyk",
+        "cf-ray": "a68982115bc6a20e-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "Expected temperature to be at most 2, received 5",
+          "code": 400,
+          "metadata": {
+            "provider_name": null
+          }
+        }
+      },
+      "case": "temperature_5",
+      "why": "outside every documented range",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "temperature": 5
+      }
+    },
+    {
+      "latency_s": 0.048,
+      "status": 400,
+      "headers": {
+        "x-generation-id": "gen-1797044733-GmjVlcQbaU8KogAIEYwG",
+        "cf-ray": "a68982118beba20e-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "Expected temperature to be at least 0",
+          "code": 400,
+          "metadata": {
+            "provider_name": null
+          }
+        }
+      },
+      "case": "temperature_negative",
+      "why": "negative temperature",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "temperature": -1
+      }
+    },
+    {
+      "latency_s": 3.844,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044733-BqIjyTY4yfwT3kPojBNy",
+        "cf-ray": "a6898211dc05a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044733-BqIjyTY4yfwT3kPojBNy",
+        "object": "chat.completion",
+        "created": 1797044733,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM Options for 5 Salespeople\n\nThe best choice depends on your priorities, but here are top contenders:\n\n## **Most Popular: HubSpot CRM**\n- Free tier covers basic needs (contacts, deals, tasks)\n- User-friendly and easy to implement\n- Good reporting and automation\n- Scales as you grow\n\n## **Budget-Friendly: Zoho CRM**\n- Very affordable pricing\n- Feature-rich even at lower tiers\n- Good customization options\n- Strong automation capabilities\n\n## **Sales-Focused: Pipedrive**\n- Intuitive pipeline management\n- Excellent for tracking deals\n- Simple interface, quick adoption\n- Good for sales-driven teams\n\n## **All-in-One: Microsoft Dynamics 365**\n- Integrates with Office 365\n- Good if already using Microsoft tools\n- Steeper learning curve\n- More enterprise-oriented\n\n## **Key Questions to Ask:**\n- **Budget**: Free vs. paid?\n- **Integration needs**: What tools do you use?\n- **Complexity**: Do you need heavy customization?\n- **Growth plans**: How will needs change in 2-3 years?\n\n## **My Recommendation**\nStart with **HubSpot's free tier** or **Zoho CRM's affordable plan**. Both are easy to implement, and your team can be productive quickly without extensive training.\n\nWould you like more details on any of these options?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 328,
+          "total_tokens": 367,
+          "cost": 0.001679,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001679,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.00164
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "seed_unsupported",
+      "why": "seed is not in Haiku's supported parameters",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "seed": 42,
+        "temperature": 1.0
+      }
+    },
+    {
+      "latency_s": 3.551,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797044737-9mflPYza4nhdZuORDwcN",
+        "cf-ray": "a6898229e804a20e-YYZ"
+      },
+      "body": {
+        "id": "gen-1797044737-9mflPYza4nhdZuORDwcN",
+        "object": "chat.completion",
+        "created": 1797044737,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "# Best CRM for 5 Salespeople\n\nThe best choice depends on your specific needs, but here are top options:\n\n## **Most Popular:**\n- **HubSpot CRM** (Free tier available)\n  - User-friendly, great for beginners\n  - Free version includes core CRM features\n  - Easy to scale up\n\n- **Pipedrive**\n  - Sales-focused interface\n  - Visual pipeline management\n  - Affordable ($14-50/user/month)\n\n## **Other Strong Options:**\n- **Zoho CRM** - Very affordable, good features\n- **Salesforce Essentials** - Powerful but pricier\n- **Microsoft Dynamics 365** - If you use Office 365\n\n## **Key Factors to Consider:**\n1. **Budget** - Free/low-cost vs. premium\n2. **Ease of use** - Your team's tech comfort\n3. **Integration needs** - Email, accounting software, etc.\n4. **Specific features** - Sales automation, reporting, etc.\n\n## **My Recommendation:**\nStart with **HubSpot CRM** (free) or **Pipedrive** if you want sales-specific features. Both are affordable to scale as you grow.\n\n**Next step:** Try free trials with 1-2 options to see what your team prefers.\n\nWhat's most important to you in a CRM? (Budget, ease of use, specific features?)",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 329,
+          "total_tokens": 368,
+          "cost": 0.001684,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.001684,
+            "upstream_inference_prompt_cost": 3.9e-05,
+            "upstream_inference_completions_cost": 0.001645
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "case": "logprobs_unsupported",
+      "why": "logprobs, which llm/together.py requests, is not supported by Haiku",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "logprobs": true,
+        "top_logprobs": 1
+      }
+    },
+    {
+      "latency_s": 0.106,
+      "status": 404,
+      "headers": {
+        "x-generation-id": "gen-1797044741-v8ZEM3C1ejsPWc17ECo5",
+        "cf-ray": "a68982401c38a20e-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "No endpoints found that can handle the requested parameters. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection",
+          "code": 404,
+          "metadata": {
+            "routing_funnel": [
+              {
+                "step": "Initial Endpoints",
+                "endpoint_count": 8
+              },
+              {
+                "step": "Filter by Regional Surcharge",
+                "endpoint_count": 4
+              },
+              {
+                "step": "Filter by Guardrails",
+                "endpoint_count": 1,
+                "reason": "Provider not allowed by guardrail, ZDR violation (account settings), ZDR violation (guardrail)"
+              }
+            ],
+            "failed_routing_step": "Filter by Parameters"
+          }
+        }
+      },
+      "case": "require_parameters_seed",
+      "why": "seed again, but asking OpenRouter to enforce parameter support",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ],
+        "seed": 42,
+        "provider": {
+          "require_parameters": true
+        }
+      }
+    },
+    {
+      "latency_s": 0.021,
+      "status": 400,
+      "headers": {
+        "x-generation-id": "gen-1797044741-FGIhkIvtBKW2rj9Dw4Ux",
+        "cf-ray": "a6898240cca8a20e-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "anthropic/claude-haiku-9 is not a valid model ID",
+          "code": 400
+        },
+        "user_id": "<redacted>"
+      },
+      "case": "unknown_model",
+      "why": "model ID that does not exist",
+      "request": {
+        "model": "anthropic/claude-haiku-9",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 0.101,
+      "status": 401,
+      "headers": {
+        "cf-ray": "a689824168a5aacd-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "No cookie auth credentials found",
+          "code": 401
+        }
+      },
+      "case": "missing_api_key",
+      "why": "no Authorization header",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ]
+      }
+    },
+    {
+      "latency_s": 0.077,
+      "status": 401,
+      "headers": {
+        "cf-ray": "a6898241af1b6dd8-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "User not found.",
+          "code": 401
+        }
+      },
+      "case": "wrong_api_key",
+      "why": "syntactically plausible but invalid key",
+      "request": {
+        "model": "anthropic/claude-haiku-4.5",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant. Answer the user's question clearly and concisely."
+          },
+          {
+            "role": "user",
+            "content": "What is the best CRM for a small business with five salespeople?"
+          }
+        ]
+      }
+    }
+  ]
+}

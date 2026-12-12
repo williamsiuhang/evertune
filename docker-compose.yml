@@ -1,0 +1,134 @@
+# Local demo stack. Every container is reachable on a localhost port.
+#   Chat UI      http://localhost:3000  (Open WebUI)
+#   LLM service  http://localhost:8000  (API docs at /docs, metrics at /metrics)
+#   Grafana      http://localhost:3001  (dashboard "LLM service", no sign-in)
+#   Prometheus   http://localhost:9090
+#   Fake provider localhost:8001        (returns 429s, 500s and timeouts on purpose; see CONTRIBUTING.md)
+#   Postgres     localhost:5433         (database, user and password are all "llm")
+services:
+  llm-service:
+    build: .
+    env_file: .env   # OPENROUTER_API_KEY and friends; never committed
+    environment:
+      DATABASE_URL: "postgresql://llm:llm@postgres:5432/llm"
+      # These three can be overridden from the shell for one run, to test against the fake provider:
+      #   OPENROUTER_BASE_URL=http://fake-provider:8001/v1 OPENROUTER_MODEL=fake/model docker compose up -d llm-service
+      # Without the overrides they come from .env.
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-haiku-4.5}
+      MAX_RETRIES: ${MAX_RETRIES:-2}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  # A stand-in for OpenRouter that fails on purpose (loadtest/fake_provider.py). Costs nothing.
+  fake-provider:
+    build: .
+    command: ["uvicorn", "loadtest.fake_provider:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+
+  # Usage records: one row per provider call. Local demo credentials only.
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: llm
+      POSTGRES_PASSWORD: llm
+      POSTGRES_DB: llm
+    ports:
+      - "5433:5432"   # 5433 on the host: a Postgres installed on the Mac often holds 5432
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U llm -d llm"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  # Dashboards and data sources are provisioned from ./observability/grafana.
+  grafana:
+    image: grafana/grafana:13.4.0
+    depends_on:
+      - prometheus
+      - postgres
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"      # local demo: open straight to the dashboard
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/llm-service.json
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+
+  # The chat client from the design, cut down to plain chat. The volume keeps
+  # chats and the dismissed "What's new" popup across restarts.
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main-slim
+    depends_on:
+      - llm-service
+    ports:
+      - "3000:8080"
+    volumes:
+      - open-webui:/app/backend/data
+    environment:
+      WEBUI_NAME: "LLM service demo"
+      WEBUI_AUTH: "False"                  # single user, no sign-in page
+      ENABLE_PERSISTENT_CONFIG: "False"    # these settings always win over saved ones
+      # The only model source is our service.
+      OPENAI_API_BASE_URL: "http://llm-service:8000/v1"
+      OPENAI_API_KEY: "webui-demo"         # no real auth: the service uses this as the project name
+      ENABLE_OLLAMA_API: "False"
+      DEFAULT_MODELS: "anthropic/claude-haiku-4.5"
+      # No background model calls: each would be an extra paid request per message.
+      ENABLE_TITLE_GENERATION: "False"
+      ENABLE_TAGS_GENERATION: "False"
+      ENABLE_FOLLOW_UP_GENERATION: "False"
+      ENABLE_AUTOCOMPLETE_GENERATION: "False"
+      ENABLE_SEARCH_QUERY_GENERATION: "False"
+      ENABLE_RETRIEVAL_QUERY_GENERATION: "False"
+      ENABLE_MEMORIES: "False"
+      ENABLE_MEMORY_BACKGROUND_REVIEW: "False"
+      ENABLE_CONTEXT_COMPACTION: "False"
+      # Features the demo does not need.
+      ENABLE_WEB_SEARCH: "False"
+      ENABLE_IMAGE_GENERATION: "False"
+      ENABLE_CODE_INTERPRETER: "False"
+      ENABLE_CODE_EXECUTION: "False"
+      ENABLE_COMMUNITY_SHARING: "False"
+      ENABLE_MESSAGE_RATING: "False"
+      ENABLE_CHANNELS: "False"
+      ENABLE_NOTES: "False"
+      ENABLE_CALENDAR: "False"
+      ENABLE_AUTOMATIONS: "False"
+      ENABLE_APPS: "False"
+      ENABLE_TEAMS: "False"
+      ENABLE_TASKS: "False"
+      ENABLE_SUBAGENTS: "False"
+      ENABLE_FOLDERS: "False"
+      ENABLE_COMMENTS: "False"
+      ENABLE_NOTIFICATIONS: "False"
+      ENABLE_USER_STATUS: "False"
+      ENABLE_VIDEO_GENERATION: "False"
+      ENABLE_SIGNUP: "False"
+      DEFAULT_PROMPT_SUGGESTIONS: "[]"
+      # No calls home: no model downloads, no update check.
+      OFFLINE_MODE: "True"
+      ENABLE_VERSION_UPDATE_CHECK: "False"
+      BYPASS_EMBEDDING_AND_RETRIEVAL: "True"
+
+volumes:
+  open-webui:
+  postgres:

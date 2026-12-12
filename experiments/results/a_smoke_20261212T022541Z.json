@@ -1,0 +1,819 @@
+{
+  "meta": {
+    "experiment": "a_smoke",
+    "started_at": "2026-12-12T02:25:38.569513+00:00",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "google/gemini-3.8-flash",
+    "params": {
+      "prompt_ids": [
+        "rec-01",
+        "cmp-01",
+        "fact-03"
+      ],
+      "request_params": "defaults"
+    },
+    "httpx_version": "0.29.0",
+    "python_version": "3.15.2"
+  },
+  "key_info": {
+    "latency_s": 0.195,
+    "status": 200,
+    "headers": {
+      "cf-ray": "a68947999c513773-YYZ"
+    },
+    "body": {
+      "data": {
+        "is_management_key": false,
+        "is_provisioning_key": false,
+        "limit": 50,
+        "limit_reset": null,
+        "limit_remaining": 50,
+        "include_byok_in_limit": true,
+        "budgets": [
+          {
+            "scope": "workspace",
+            "guardrail_id": null,
+            "budget_id": "2abd4f7f-abb2-457a-bd56-d6517878a159",
+            "limit_usd": 300,
+            "spend_usd": 0,
+            "remaining_usd": 300,
+            "reset_interval": null,
+            "resets_at": null,
+            "include_byok": true
+          },
+          {
+            "scope": "key_limit",
+            "guardrail_id": null,
+            "budget_id": null,
+            "limit_usd": 50,
+            "spend_usd": 0,
+            "remaining_usd": 50,
+            "reset_interval": null,
+            "resets_at": null,
+            "include_byok": true
+          }
+        ],
+        "effective_budget": {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 50,
+          "spend_usd": 0,
+          "remaining_usd": 50,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": true
+        },
+        "usage": 0,
+        "usage_daily": 0,
+        "usage_weekly": 0,
+        "usage_monthly": 0,
+        "byok_usage": 0,
+        "byok_usage_daily": 0,
+        "byok_usage_weekly": 0,
+        "byok_usage_monthly": 0,
+        "is_free_tier": false,
+        "expires_at": null,
+        "allowed_data_regions": [
+          "global"
+        ],
+        "free_model_daily_requests": {
+          "used": 0,
+          "limit": 1000,
+          "remaining": 1000
+        },
+        "rate_limit": {
+          "requests": -1,
+          "interval": "10s",
+          "note": "This field is deprecated and safe to ignore."
+        }
+      }
+    }
+  },
+  "model_info": {
+    "visible_to_key": [
+      "anthropic/claude-haiku-4.5"
+    ],
+    "endpoints_for_key": [],
+    "public_endpoints": [
+      {
+        "name": "Google AI Studio | google/gemini-3.8-flash-20260902",
+        "model_id": "google/gemini-3.8-flash",
+        "model_name": "Google: Gemini 3.8 Flash",
+        "context_length": 1048576,
+        "pricing": {
+          "prompt": "0.000000375",
+          "completion": "0.000001875",
+          "image": "0.000000375",
+          "audio": "0.000000375",
+          "input_audio_cache": "0.0000000375",
+          "web_search": "0.014",
+          "internal_reasoning": "0.000001875",
+          "input_cache_read": "0.0000000375",
+          "input_cache_write": "0.0000000208333333333333",
+          "discount": 0.5
+        },
+        "provider_name": "Google AI Studio",
+        "tag": "google-ai-studio/flex",
+        "service_tier": "flex",
+        "quantization": "unknown",
+        "max_completion_tokens": 65536,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "seed",
+          "response_format",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:web_search": {
+            "type": "google_search"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      },
+      {
+        "name": "Google | google/gemini-3.8-flash-20260902",
+        "model_id": "google/gemini-3.8-flash",
+        "model_name": "Google: Gemini 3.8 Flash",
+        "context_length": 1048576,
+        "pricing": {
+          "prompt": "0.000000375",
+          "completion": "0.000001875",
+          "image": "0.000000375",
+          "audio": "0.000000375",
+          "input_audio_cache": "0.0000000375",
+          "web_search": "0.014",
+          "internal_reasoning": "0.000001875",
+          "input_cache_read": "0.0000000375",
+          "input_cache_write": "0.0000000208333333333333",
+          "discount": 0.5
+        },
+        "provider_name": "Google",
+        "tag": "google-vertex/global/flex",
+        "service_tier": "flex",
+        "quantization": "unknown",
+        "max_completion_tokens": 65536,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "seed",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": -5,
+        "uptime_last_30m": 54.54545454545454,
+        "uptime_last_5m": null,
+        "uptime_last_1d": 82.5115562403698,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:web_search": {
+            "type": "google_search"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      },
+      {
+        "name": "Google AI Studio | google/gemini-3.8-flash-20260902",
+        "model_id": "google/gemini-3.8-flash",
+        "model_name": "Google: Gemini 3.8 Flash",
+        "context_length": 1048576,
+        "pricing": {
+          "prompt": "0.00000075",
+          "completion": "0.00000375",
+          "image": "0.00000075",
+          "audio": "0.00000075",
+          "input_audio_cache": "0.000000075",
+          "web_search": "0.014",
+          "internal_reasoning": "0.00000375",
+          "input_cache_read": "0.000000075",
+          "input_cache_write": "0.0000000416666666666667",
+          "discount": 0.5
+        },
+        "provider_name": "Google AI Studio",
+        "tag": "google-ai-studio",
+        "service_tier": null,
+        "quantization": "unknown",
+        "max_completion_tokens": 65536,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "seed",
+          "response_format",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:web_search": {
+            "type": "google_search"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      },
+      {
+        "name": "Google | google/gemini-3.8-flash-20260902",
+        "model_id": "google/gemini-3.8-flash",
+        "model_name": "Google: Gemini 3.8 Flash",
+        "context_length": 1048576,
+        "pricing": {
+          "prompt": "0.00000075",
+          "completion": "0.00000375",
+          "image": "0.00000075",
+          "audio": "0.00000075",
+          "input_audio_cache": "0.000000075",
+          "web_search": "0.014",
+          "internal_reasoning": "0.00000375",
+          "input_cache_read": "0.000000075",
+          "input_cache_write": "0.0000000416666666666667",
+          "discount": 0.5
+        },
+        "provider_name": "Google",
+        "tag": "google-vertex/global",
+        "service_tier": null,
+        "quantization": "unknown",
+        "max_completion_tokens": 65536,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "seed",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:web_search": {
+            "type": "google_search"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      },
+      {
+        "name": "Google AI Studio | google/gemini-3.8-flash-20260902",
+        "model_id": "google/gemini-3.8-flash",
+        "model_name": "Google: Gemini 3.8 Flash",
+        "context_length": 1048576,
+        "pricing": {
+          "prompt": "0.00000135",
+          "completion": "0.00000675",
+          "image": "0.00000135",
+          "audio": "0.00000135",
+          "input_audio_cache": "0.000000135",
+          "web_search": "0.014",
+          "internal_reasoning": "0.00000675",
+          "input_cache_read": "0.000000135",
+          "input_cache_write": "0.000000075",
+          "discount": 0.5
+        },
+        "provider_name": "Google AI Studio",
+        "tag": "google-ai-studio/priority",
+        "service_tier": "priority",
+        "quantization": "unknown",
+        "max_completion_tokens": 65536,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "seed",
+          "response_format",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 99.4949494949495,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:web_search": {
+            "type": "google_search"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      },
+      {
+        "name": "Google | google/gemini-3.8-flash-20260902",
+        "model_id": "google/gemini-3.8-flash",
+        "model_name": "Google: Gemini 3.8 Flash",
+        "context_length": 1048576,
+        "pricing": {
+          "prompt": "0.00000135",
+          "completion": "0.00000675",
+          "image": "0.00000135",
+          "audio": "0.00000135",
+          "input_audio_cache": "0.000000135",
+          "web_search": "0.014",
+          "internal_reasoning": "0.00000675",
+          "input_cache_read": "0.000000135",
+          "input_cache_write": "0.000000075",
+          "discount": 0.5
+        },
+        "provider_name": "Google",
+        "tag": "google-vertex/global/priority",
+        "service_tier": "priority",
+        "quantization": "unknown",
+        "max_completion_tokens": 65536,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "seed",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": false,
+        "native_tools": {
+          "openrouter:web_search": {
+            "type": "google_search"
+          }
+        },
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      }
+    ],
+    "public_entry": {
+      "id": "google/gemini-3.8-flash",
+      "canonical_slug": "google/gemini-3.8-flash-20260902",
+      "hugging_face_id": null,
+      "is_open_weight": false,
+      "name": "Google: Gemini 3.8 Flash",
+      "created": 1788362056,
+      "description": "Gemini 3.8 Flash is Google's most intelligent Flash model with significant gains from 3.7 Flash across software engineering, agentic tasks, and multi-step reasoning.",
+      "context_length": 1048576,
+      "architecture": {
+        "modality": "text+image+file+audio+video->text",
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "file",
+          "audio"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Gemini",
+        "instruct_type": null
+      },
+      "pricing": {
+        "prompt": "0.000000825",
+        "completion": "0.000004125",
+        "image": "0.000000825",
+        "audio": "0.000000825",
+        "input_audio_cache": "0.0000000825",
+        "web_search": "0.014",
+        "internal_reasoning": "0.000004125",
+        "input_cache_read": "0.0000000825",
+        "input_cache_write": "0.0000000416666666666667"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      },
+      "per_request_limits": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "default_parameters": {},
+      "supported_voices": null,
+      "knowledge_cutoff": null,
+      "expiration_date": null,
+      "links": {
+        "details": "/api/v1/models/google/gemini-3.8-flash-20260902/endpoints"
+      },
+      "endpoints": [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses"
+      ],
+      "benchmarks": {
+        "design_arena": [
+          {
+            "arena": "agents",
+            "category": "androidnative",
+            "elo": 1077,
+            "win_rate": 34.6,
+            "rank": 38
+          },
+          {
+            "arena": "agents",
+            "category": "blender3d",
+            "elo": 1147,
+            "win_rate": 46.9,
+            "rank": 8
+          },
+          {
+            "arena": "agents",
+            "category": "codetovideo",
+            "elo": 1177,
+            "win_rate": 52.8,
+            "rank": 16
+          },
+          {
+            "arena": "agents",
+            "category": "fullstack",
+            "elo": 1285,
+            "win_rate": 47.3,
+            "rank": 21
+          },
+          {
+            "arena": "agents",
+            "category": "godotgamedev",
+            "elo": 1233,
+            "win_rate": 52.3,
+            "rank": 5
+          },
+          {
+            "arena": "agents",
+            "category": "mobileapps",
+            "elo": 1220,
+            "win_rate": 54.3,
+            "rank": 17
+          },
+          {
+            "arena": "agents",
+            "category": "pdf",
+            "elo": 1208,
+            "win_rate": 52.1,
+            "rank": 21
+          },
+          {
+            "arena": "agents",
+            "category": "python-pptxslides",
+            "elo": 1146,
+            "win_rate": 40.9,
+            "rank": 23
+          },
+          {
+            "arena": "agents",
+            "category": "spreadsheet",
+            "elo": 1086,
+            "win_rate": 43.2,
+            "rank": 30
+          },
+          {
+            "arena": "agents",
+            "category": "webapps",
+            "elo": 1199,
+            "win_rate": 45.7,
+            "rank": 20
+          },
+          {
+            "arena": "models",
+            "category": "3d",
+            "elo": 1254,
+            "win_rate": 49.2,
+            "rank": 28
+          },
+          {
+            "arena": "models",
+            "category": "asciiart",
+            "elo": 1248,
+            "win_rate": 52.1,
+            "rank": 13
+          },
+          {
+            "arena": "models",
+            "category": "codecategories",
+            "elo": 1345,
+            "win_rate": 49.8,
+            "rank": 22
+          },
+          {
+            "arena": "models",
+            "category": "dataviz",
+            "elo": 1266,
+            "win_rate": 51.6,
+            "rank": 32
+          },
+          {
+            "arena": "models",
+            "category": "gamedev",
+            "elo": 1274,
+            "win_rate": 50.9,
+            "rank": 24
+          },
+          {
+            "arena": "models",
+            "category": "svg",
+            "elo": 1336,
+            "win_rate": 53.8,
+            "rank": 14
+          },
+          {
+            "arena": "models",
+            "category": "uicomponent",
+            "elo": 1293,
+            "win_rate": 52.3,
+            "rank": 21
+          },
+          {
+            "arena": "models",
+            "category": "website",
+            "elo": 1339,
+            "win_rate": 49.4,
+            "rank": 22
+          }
+        ],
+        "artificial_analysis": {
+          "intelligence_index": 31,
+          "coding_index": null,
+          "agentic_index": null,
+          "finance_and_accounting_index": 42,
+          "strategy_and_ops_index": 47,
+          "legal_index": 42,
+          "healthcare_and_medical_index": 38,
+          "engineering_index": 39,
+          "economics_index": 40,
+          "cyber_index": 25,
+          "openness_index": null,
+          "multilingual_index": null,
+          "decision_index": null
+        }
+      },
+      "reasoning": {
+        "mandatory": true,
+        "default_enabled": true,
+        "supported_efforts": [
+          "high",
+          "medium",
+          "low"
+        ],
+        "default_effort": "medium"
+      }
+    }
+  },
+  "results": [
+    {
+      "latency_s": 2.014,
+      "status": 404,
+      "headers": {
+        "x-generation-id": "gen-1797042341-3LpHQ1YrQxNdcY6EZIsl",
+        "cf-ray": "a68947a098373773-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "0 endpoints out of 2 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nZDR violation (guardrail): 2 endpoints excluded; set by your organization at https://openrouter.ai/workspaces/take-home-candidates/guardrails\nProvider not allowed by guardrail: 1 endpoint excluded; set by your organization at https://openrouter.ai/workspaces/take-home-candidates/guardrails",
+          "code": 404,
+          "metadata": {
+            "input_endpoint_count": 2,
+            "ineligibility_reasons": [
+              {
+                "reason": "zdr-violation-by-guardrail",
+                "endpoint_count": 2,
+                "configure_url": "https://openrouter.ai/workspaces/take-home-candidates/guardrails"
+              },
+              {
+                "reason": "provider-not-allowed-by-guardrail",
+                "endpoint_count": 1,
+                "configure_url": "https://openrouter.ai/workspaces/take-home-candidates/guardrails"
+              }
+            ],
+            "routing_funnel": [
+              {
+                "step": "Initial Endpoints",
+                "endpoint_count": 7
+              },
+              {
+                "step": "Filter by Regional Surcharge",
+                "endpoint_count": 6
+              },
+              {
+                "step": "Filter by Tier Endpoint Rows",
+                "endpoint_count": 2,
+                "reason": "Excluded tier endpoint rows the request did not opt into"
+              }
+            ],
+            "failed_routing_step": "Filter by Guardrails"
+          }
+        }
+      },
+      "request_params": {},
+      "prompt_id": "rec-01"
+    },
+    {
+      "latency_s": 0.049,
+      "status": 404,
+      "headers": {
+        "x-generation-id": "gen-1797042341-pbvbpRHAhFvwhIVsG19E",
+        "cf-ray": "a68947ad3f853773-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "0 endpoints out of 2 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nZDR violation (guardrail): 2 endpoints excluded; set by your organization at https://openrouter.ai/workspaces/take-home-candidates/guardrails\nProvider not allowed by guardrail: 1 endpoint excluded; set by your organization at https://openrouter.ai/workspaces/take-home-candidates/guardrails",
+          "code": 404,
+          "metadata": {
+            "input_endpoint_count": 2,
+            "ineligibility_reasons": [
+              {
+                "reason": "zdr-violation-by-guardrail",
+                "endpoint_count": 2,
+                "configure_url": "https://openrouter.ai/workspaces/take-home-candidates/guardrails"
+              },
+              {
+                "reason": "provider-not-allowed-by-guardrail",
+                "endpoint_count": 1,
+                "configure_url": "https://openrouter.ai/workspaces/take-home-candidates/guardrails"
+              }
+            ],
+            "routing_funnel": [
+              {
+                "step": "Initial Endpoints",
+                "endpoint_count": 7
+              },
+              {
+                "step": "Filter by Regional Surcharge",
+                "endpoint_count": 6
+              },
+              {
+                "step": "Filter by Tier Endpoint Rows",
+                "endpoint_count": 2,
+                "reason": "Excluded tier endpoint rows the request did not opt into"
+              }
+            ],
+            "failed_routing_step": "Filter by Guardrails"
+          }
+        }
+      },
+      "request_params": {},
+      "prompt_id": "cmp-01"
+    },
+    {
+      "latency_s": 0.053,
+      "status": 404,
+      "headers": {
+        "x-generation-id": "gen-1797042342-Jjsoc8rfq1Gs5yjfsb8B",
+        "cf-ray": "a68947ad7f9d3773-YYZ"
+      },
+      "body": {
+        "error": {
+          "message": "0 endpoints out of 2 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nZDR violation (guardrail): 2 endpoints excluded; set by your organization at https://openrouter.ai/workspaces/take-home-candidates/guardrails\nProvider not allowed by guardrail: 1 endpoint excluded; set by your organization at https://openrouter.ai/workspaces/take-home-candidates/guardrails",
+          "code": 404,
+          "metadata": {
+            "input_endpoint_count": 2,
+            "ineligibility_reasons": [
+              {
+                "reason": "zdr-violation-by-guardrail",
+                "endpoint_count": 2,
+                "configure_url": "https://openrouter.ai/workspaces/take-home-candidates/guardrails"
+              },
+              {
+                "reason": "provider-not-allowed-by-guardrail",
+                "endpoint_count": 1,
+                "configure_url": "https://openrouter.ai/workspaces/take-home-candidates/guardrails"
+              }
+            ],
+            "routing_funnel": [
+              {
+                "step": "Initial Endpoints",
+                "endpoint_count": 7
+              },
+              {
+                "step": "Filter by Regional Surcharge",
+                "endpoint_count": 6
+              },
+              {
+                "step": "Filter by Tier Endpoint Rows",
+                "endpoint_count": 2,
+                "reason": "Excluded tier endpoint rows the request did not opt into"
+              }
+            ],
+            "failed_routing_step": "Filter by Guardrails"
+          }
+        }
+      },
+      "request_params": {},
+      "prompt_id": "fact-03"
+    }
+  ]
+}

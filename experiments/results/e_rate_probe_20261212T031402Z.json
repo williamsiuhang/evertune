@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "experiment": "e_rate_probe",
+    "started_at": "2026-12-12T03:13:48.332511+00:00",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "anthropic/claude-haiku-4.5",
+    "params": {
+      "rates": [
+        2.0
+      ],
+      "window_s": 3.0,
+      "pause_s": 10,
+      "system_prompt": "Answer in plain text with no Markdown, in at most 30 words.",
+      "max_tokens": 60,
+      "failure_stop_share": 0.1
+    },
+    "httpx_version": "0.29.0",
+    "python_version": "3.15.2"
+  },
+  "results": [
+    {
+      "step": "2/s",
+      "index": 0,
+      "scheduled_s": 0.0,
+      "sent_s": 0.0,
+      "in_flight_at_send": 1,
+      "latency_s": 1.02,
+      "status": 200,
+      "served": true,
+      "failure": null,
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 39,
+      "completion_tokens": 45,
+      "cost_usd": 0.000264,
+      "headers": {
+        "x-generation-id": "gen-1797045228-4jEi4fr4xW4NeP58RSsf",
+        "cf-ray": "a6898e26e86e92c6-YYZ"
+      },
+      "error_body": null,
+      "step_duration_s": 3.64
+    },
+    {
+      "step": "2/s",
+      "index": 1,
+      "scheduled_s": 0.5,
+      "sent_s": 0.501,
+      "in_flight_at_send": 2,
+      "latency_s": 1.125,
+      "status": 200,
+      "served": true,
+      "failure": null,
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 38,
+      "completion_tokens": 58,
+      "cost_usd": 0.000328,
+      "headers": {
+        "x-generation-id": "gen-1797045229-OyzC2pYr10ww4kWHXtJV",
+        "cf-ray": "a6898e29cc68880c-YYZ"
+      },
+      "error_body": null,
+      "step_duration_s": 3.64
+    },
+    {
+      "step": "2/s",
+      "index": 2,
+      "scheduled_s": 1.0,
+      "sent_s": 1.002,
+      "in_flight_at_send": 3,
+      "latency_s": 1.146,
+      "status": 200,
+      "served": true,
+      "failure": null,
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 40,
+      "completion_tokens": 53,
+      "cost_usd": 0.000305,
+      "headers": {
+        "x-generation-id": "gen-1797045229-tpz497gc1Wns4nvFsPgb",
+        "cf-ray": "a6898e2cee48a228-YYZ"
+      },
+      "error_body": null,
+      "step_duration_s": 3.64
+    },
+    {
+      "step": "2/s",
+      "index": 3,
+      "scheduled_s": 1.5,
+      "sent_s": 1.501,
+      "in_flight_at_send": 3,
+      "latency_s": 1.094,
+      "status": 200,
+      "served": true,
+      "failure": null,
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 37,
+      "completion_tokens": 51,
+      "cost_usd": 0.000292,
+      "headers": {
+        "x-generation-id": "gen-1797045230-XJ0xaPSqYwCL0rZjrJlc",
+        "cf-ray": "a6898e2fcb0692c6-YYZ"
+      },
+      "error_body": null,
+      "step_duration_s": 3.64
+    },
+    {
+      "step": "2/s",
+      "index": 4,
+      "scheduled_s": 2.0,
+      "sent_s": 2.002,
+      "in_flight_at_send": 3,
+      "latency_s": 0.948,
+      "status": 200,
+      "served": true,
+      "failure": null,
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 38,
+      "completion_tokens": 39,
+      "cost_usd": 0.000233,
+      "headers": {
+        "x-generation-id": "gen-1797045230-YFAtUxmpIsLPjuIRSkUf",
+        "cf-ray": "a6898e32ee78880c-YYZ"
+      },
+      "error_body": null,
+      "step_duration_s": 3.64
+    },
+    {
+      "step": "2/s",
+      "index": 5,
+      "scheduled_s": 2.5,
+      "sent_s": 2.501,
+      "in_flight_at_send": 3,
+      "latency_s": 1.14,
+      "status": 200,
+      "served": true,
+      "failure": null,
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 34,
+      "completion_tokens": 53,
+      "cost_usd": 0.000299,
+      "headers": {
+        "x-generation-id": "gen-1797045231-u9E7wdAgjBZMMZoqGTyB",
+        "cf-ray": "a6898e360b7ca228-YYZ"
+      },
+      "error_body": null,
+      "step_duration_s": 3.64
+    }
+  ]
+}

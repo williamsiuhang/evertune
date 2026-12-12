@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "experiment": "a_smoke",
+    "started_at": "2026-12-11T16:52:33.624066+00:00",
+    "project": "experiments-517416",
+    "location": "us-central1",
+    "model": "gemini-2.5-flash",
+    "params": {
+      "prompt_ids": [
+        "rec-01"
+      ],
+      "generation_config": "defaults"
+    },
+    "google_genai_version": "3.9.0",
+    "python_version": "3.15.2"
+  },
+  "results": [
+    {
+      "latency_s": 1.728,
+      "error": {
+        "type": "google.genai.errors.ClientError",
+        "message": "403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'This API method requires billing to be enabled. Please enable billing on project #experiments-517416 by visiting https://console.developers.google.com/billing/enable?project=experiments-517416 then retry. If you enabled billing for this project recently, wait a few minutes for the action to propagate to our systems and retry.', 'status': 'PERMISSION_DENIED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'BILLING_DISABLED', 'domain': 'googleapis.com', 'metadata': {'consumer': 'projects/experiments-517416', 'consoleUrl': 'https://console.developers.google.com/billing/enable?project=experiments-517416', 'service': 'aiplatform.googleapis.com', 'containerInfo': 'experiments-517416'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'This API method requires billing to be enabled. Please enable billing on project #experiments-517416 by visiting https://console.developers.google.com/billing/enable?project=experiments-517416 then retry. If you enabled billing for this project recently, wait a few minutes for the action to propagate to our systems and retry.'}, {'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Google developers console billing', 'url': 'https://console.developers.google.com/billing/enable?project=experiments-517416'}]}]}}"
+      },
+      "prompt_id": "rec-01"
+    }
+  ]
+}

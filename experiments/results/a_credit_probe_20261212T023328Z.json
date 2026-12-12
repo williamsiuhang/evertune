@@ -1,0 +1,298 @@
+{
+  "meta": {
+    "experiment": "a_credit_probe",
+    "started_at": "2026-12-12T02:33:28.219368+00:00",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "anthropic/claude-haiku-4.5",
+    "params": {
+      "question": "Say hi"
+    },
+    "httpx_version": "0.29.0",
+    "python_version": "3.15.2"
+  },
+  "results": [
+    {
+      "latency_s": 0.601,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797042805-L3BWIc49b4X8SEQ8NR1z",
+        "cf-ray": "a68952ffd8d536f9-YYZ"
+      },
+      "body": {
+        "id": "gen-1797042805-L3BWIc49b4X8SEQ8NR1z",
+        "object": "chat.completion",
+        "created": 1797042805,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "Hi! \ud83d\udc4b How's it going?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9,
+          "completion_tokens": 14,
+          "total_tokens": 23,
+          "cost": 7.9e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 7.9e-05,
+            "upstream_inference_prompt_cost": 9e-06,
+            "upstream_inference_completions_cost": 7e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {}
+    },
+    {
+      "latency_s": 0.529,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797042806-vzsvDfNbkhqnp6VKAaLz",
+        "cf-ray": "a68953033a6036f9-YYZ"
+      },
+      "body": {
+        "id": "gen-1797042806-vzsvDfNbkhqnp6VKAaLz",
+        "object": "chat.completion",
+        "created": 1797042806,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "Hi! \ud83d\udc4b How's it going?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9,
+          "completion_tokens": 14,
+          "total_tokens": 23,
+          "cost": 7.9e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 7.9e-05,
+            "upstream_inference_prompt_cost": 9e-06,
+            "upstream_inference_completions_cost": 7e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {
+        "max_tokens": 64000
+      }
+    },
+    {
+      "latency_s": 0.592,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797042806-leRTVq5ozcQNrLqffet2",
+        "cf-ray": "a68953068c5236f9-YYZ"
+      },
+      "body": {
+        "id": "gen-1797042806-leRTVq5ozcQNrLqffet2",
+        "object": "chat.completion",
+        "created": 1797042806,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "Hi! \ud83d\udc4b How can I help you today?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9,
+          "completion_tokens": 16,
+          "total_tokens": 25,
+          "cost": 8.9e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 8.9e-05,
+            "upstream_inference_prompt_cost": 9e-06,
+            "upstream_inference_completions_cost": 8e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {
+        "max_tokens": 8000
+      }
+    },
+    {
+      "latency_s": 0.5,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797042807-vjiNRsLtDQDNI5fNU3Ry",
+        "cf-ray": "a689530a3eba36f9-YYZ"
+      },
+      "body": {
+        "id": "gen-1797042807-vjiNRsLtDQDNI5fNU3Ry",
+        "object": "chat.completion",
+        "created": 1797042807,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "Hi! \ud83d\udc4b How's it going?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9,
+          "completion_tokens": 14,
+          "total_tokens": 23,
+          "cost": 7.9e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 7.9e-05,
+            "upstream_inference_prompt_cost": 9e-06,
+            "upstream_inference_completions_cost": 7e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {
+        "max_tokens": 1000
+      }
+    },
+    {
+      "latency_s": 0.403,
+      "status": 200,
+      "headers": {
+        "x-generation-id": "gen-1797042807-M8bsKzejZ3Tiv2eg8kOA",
+        "cf-ray": "a689530d584036f9-YYZ"
+      },
+      "body": {
+        "id": "gen-1797042807-M8bsKzejZ3Tiv2eg8kOA",
+        "object": "chat.completion",
+        "created": 1797042807,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": null,
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "end_turn",
+            "message": {
+              "role": "assistant",
+              "content": "Hey there! \ud83d\udc4b How's it going?",
+              "refusal": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9,
+          "completion_tokens": 15,
+          "total_tokens": 24,
+          "cost": 8.4e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 8.4e-05,
+            "upstream_inference_prompt_cost": 9e-06,
+            "upstream_inference_completions_cost": 7.5e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "request_params": {
+        "max_tokens": 100
+      }
+    }
+  ]
+}
