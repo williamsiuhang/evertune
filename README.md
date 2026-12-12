@@ -52,7 +52,6 @@ We're less interested in a "completed checklist" and more interested in what you
    | `OPENROUTER_API_KEY` | yes | none | The key Evertune supplied |
    | `OPENROUTER_MODEL` | no | `anthropic/claude-haiku-4.5` | OpenRouter model ID |
    | `OPENROUTER_BASE_URL` | no | `https://openrouter.ai/api/v1` | API root |
-
 3. Check the setup without sending any requests:
 
    ```bash
@@ -66,3 +65,15 @@ We're less interested in a "completed checklist" and more interested in what you
    ```
 
 Discovery experiments live in `experiments/`; see issue #2 and `AGENTS.md`.
+
+# The OpenRouter provider
+
+`llm/openrouter.py` implements the `LLM` interface with one HTTP call per question, like the Together provider. It reads `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` and `OPENROUTER_BASE_URL` from the environment (not from `.env`).
+
+# Tests
+
+```bash
+.venv/bin/python -m pytest                      # offline suite: no network, no cost
+set -a; source .env; set +a; .venv/bin/python -m pytest -m live tests/live   # one real request, about $0.002
+```
+
