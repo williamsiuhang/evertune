@@ -17,6 +17,7 @@ Written 2026-12-12, after experiments A to E (issue #2, section F). This section
 | C | How repeatable are answers? | Temperature 0 repeats one answer exactly. Above 0 every answer differs and two runs share about half their brands. | Measured, 120 requests, 5 prompts |
 | D | How can a request go wrong? | Bad input fails fast and free. Several parameters are changed or ignored silently. A refusal looks like a normal answer. | Measured, one request per case |
 | E | Where is the rate limit? | Not found. 32 requests per second for 20 seconds with short answers: no errors, flat latency. | Measured floor only |
+| H | How many requests can be in flight with default-length answers? | 128, at least. 8,032 requests at 16 to 128 in flight for two minutes each: no errors, same latency at every level. | Measured floor only |
 | | Is there a limit to find? | No per-key limit. The ceiling is a provider pool shared with other OpenRouter customers. | Docs only |
 | G | How does Haiku compare with the other two models? | Not run: the key cannot reach them. | Published facts only |
 
@@ -28,8 +29,8 @@ Each row is a starting point for the owner to accept, change or drop in the desi
 | --- | --- | --- |
 | Latency, default-length answer | p50 under 4 s, p99 under 5 s | 140 sequential requests: p50 3.82 s, p95 4.44 s, p99 4.62 s, max 4.64 s |
 | Latency, short answer (30-word system prompt, `max_tokens` 60) | p50 under 1 s, p99 under 1.5 s | 846 requests at up to 32/s: p50 0.95 s, p99 1.26 s, max 1.92 s |
-| Throughput | At least 30 requests per second with short answers | Served 640 requests in 21 s. Default-length answers at that rate are untested |
-| Error rate with valid input | Under 1% | 0 failures in about 1,060 valid requests. With zero failures seen, the true rate is below about 0.3% with 95% confidence, for these conditions only |
+| Throughput | At least 30 default-length answers per second | H: 34.6 answers per second for two minutes at 128 in flight (636,000 output tokens per minute), no errors |
+| Error rate with valid input | Under 1% | 0 failures in about 9,100 valid requests. With zero failures seen, the true rate is below about 0.04% with 95% confidence, for these conditions only |
 | Cost | $1.70 per 1,000 default answers; $0.28 per 1,000 short answers | Mean cost per request, exact to the token |
 | Correctness of accounting | Reported tokens and cost match the bill | `cost` = input × $1/M + output × $5/M on every response checked |
 
@@ -68,7 +69,7 @@ Latency is set by output length: about 87 output tokens per second (slowest requ
 
 ### Concurrency and retries: a starting point
 
-- **`parallelism()`**: no measured ceiling exists. 36 requests in flight is the most that was tested, with no sign of strain. The Together value of 100 is unverified for this path. A defensible start is a configurable value, defaulting to something tested (32), raised only after phase 3 shows it holds.
+- **`parallelism()`**: no measured ceiling exists, but H held 128 requests in flight for two minutes with no errors and unchanged latency, so the Together value of 100 is inside what was tested. A defensible choice is a configurable value defaulting to 64: half the highest level shown clean, because the pool is shared and the test was one evening. The value is per process; total load is workers × parallelism, which is a question for Evertune.
 - **Think in output tokens per minute, not only requests.** Google's default quota for Haiku 4.5 is 250,000 output tokens per minute per project, which is 13 default-length answers per second. OpenRouter's pool is larger and shared, but the same quantity is what runs out.
 - **Retries**: bounded (for example 3 attempts) with exponential backoff and jitter, only for the rows marked "Yes" above. Nothing warns of a limit in advance; successful responses carry no rate-limit headers.
 - **Spend tracking**: add up `usage.cost` from responses. `GET /key` lags by 30 to 45 seconds and reported $50 remaining while requests were failing.
@@ -101,7 +102,7 @@ The interface itself (`LLM.SimpleResponse`: `answer`, `input_tokens`, `output_to
 
 ### Proposed split of the remaining allowance
 
-$49.32 is left. Phase 0 cost far less than planned, so the constraint is the shared pool and our own judgment, not money.
+$49.32 was left when this was written. Experiment H then spent $12.62 of the load-test line, leaving about $36.70.
 
 | Use | Budget | What it buys |
 | --- | --- | --- |
@@ -111,9 +112,8 @@ $49.32 is left. Phase 0 cost far less than planned, so the constraint is the sha
 
 ### What phase 0 did not establish
 
-- **Any ceiling.** No rate limit, error or slowdown was reached.
-- **Sustained load.** The longest window was 20 seconds.
-- **Load with default-length answers.** E used short answers; six times the output tokens is a different test.
+- **Any ceiling.** No rate limit, error or slowdown was reached, including at 128 in flight (H).
+- **Sustained load.** The longest window was two minutes (H).
 - **Other times of day, other days, model updates.** Everything ran in about 45 minutes on one evening.
 - **Evertune's production path.** One take-home key, one upstream provider, no fallback, OpenRouter's shared capacity.
 - **Answer quality.** Only length, format and brand lists were examined, and brands by a hand-built list.
@@ -482,6 +482,46 @@ The project behind our requests is OpenRouter's, not ours. Its real quota is unk
 - The provider should read `limit_source` and treat the 429 and the 402 `in_flight_budget` cases as retryable with backoff, and the other 402s as not.
 
 **Evidence.** https://openrouter.ai/docs/api-reference/limits , https://openrouter.ai/blog/tutorials/llm-api-rate-limits/ (dated 2026-11-11), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/quotas . OpenRouter's help-center article on paid-model limits could not be read (HTTP 403); a search summary of it says OpenRouter sets no hard rate limits for paid models.
+
+### 2026-12-12: H. 128 requests in flight with default-length answers: no errors, and latency did not move
+
+**What happened.** A closed-loop sweep: N workers, each sending a request, waiting for the answer and sending the next. N was 16, 32, 64 and 128, for two minutes each, with 15-second pauses. Requests used the shared system prompt, `temperature: 1.0`, `max_tokens: 1024`, reasoning off and no retries. The workload was 20 prompts in rotation (8 recommendation, 8 open, 4 brand-fact), about 400 samples of each. 8,032 requests, $12.60, plus a 12-request trial for $0.02. Run at 17:00 UTC on a Saturday.
+
+| In flight | Requests | Failed | p50 latency | p95 | p99 | Max | Answers per second | Output tokens per minute | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 16 | 533 | 0 | 3.68 s | 4.21 s | 4.47 s | 4.68 s | 4.3 | 79,000 | $0.84 |
+| 32 | 1,071 | 0 | 3.67 s | 4.28 s | 4.53 s | 4.72 s | 8.7 | 159,000 | $1.68 |
+| 64 | 2,146 | 0 | 3.67 s | 4.23 s | 4.45 s | 4.99 s | 17.4 | 319,000 | $3.36 |
+| 128 | 4,282 | 0 | 3.67 s | 4.25 s | 4.54 s | 5.55 s | 34.6 | 636,000 | $6.72 |
+
+**What the numbers say.**
+- **Nothing failed.** All 8,032 requests returned HTTP 200 with `finish_reason: "stop"` and a non-empty answer. No 429, 402, 5xx, timeout or error inside a 200. No response carried a rate-limit or `Retry-After` header.
+- **Latency was the same at every level.** p50 was 3.67 to 3.68 s and p95 4.21 to 4.28 s from 16 to 128 in flight. Within the 128 step, p50 per 20-second slice ran 3.71, 3.67, 3.68, 3.67, 3.65, 3.66 s: no drift.
+- **Throughput scaled in a straight line**, doubling with each step, as it must when latency is constant.
+- **636,000 output tokens per minute is about 2.5 times Google's default project quota** for Haiku 4.5 (250,000). So OpenRouter's pool is well above the default, as assumed, and the default quota is not a guide to this path.
+- **`max_tokens: 1024` never truncated.** The longest of 8,032 answers was 404 tokens (mean 306).
+- Cost was $0.00157 per answer, and `cost` matched input × $1/M + output × $5/M on every response. Every request was served by Google Vertex.
+- The slowest request took 5.55 s, so a 30 s client timeout would not have fired once.
+
+**A by-product: about 400 answers per prompt at temperature 1.0.** The answer texts were saved. With the hand-built brand lists from B and C:
+- CRM (`rec-01`): HubSpot, Zoho and Pipedrive in 100% of 402 answers; Freshsales 42%; Salesforce 20%.
+- Running shoes (`rec-02`): Nike Pegasus 96%, Brooks Ghost 92%, ASICS Gel-Kayano 54%.
+- Espresso machines (`rec-05`): Gaggia Classic 100%, Breville Barista Express 95%, and **"Roka Yokan" in 36%**, a name C already flagged as doubtful. It is not a one-off: it appears in over a third of answers. Still not checked against a catalog.
+- At 100 samples a 50% mention rate has a margin of about ±10 points; at 400, about ±5.
+
+**What this establishes, and what it does not.**
+- Established: on this key, at 17:00 UTC on a Saturday, 128 concurrent default-length requests ran for two minutes with no errors and no added latency, at 34.6 answers per second.
+- **Not established: a ceiling.** Nothing broke, so this is still a floor. Headroom can only be stated against a target: for example, a batch of 20 prompts × 100 samples (2,000 requests) finishes in about one minute at 128 in flight, or two at 64.
+- Not established: more than two minutes at one level, a weekday or peak hour, or a second run. One run on a shared pool measures one moment.
+- Not established: the provider. The sweep used a bare HTTP client; the provider built on top still needs its own run.
+- Not established: Evertune's production path, which will not be this key or necessarily this upstream.
+
+**What this means for the design.**
+- `parallelism()` can be 64 by default with a margin of two under what was shown clean, and 100 (the Together value) is inside the tested range.
+- Failure handling cannot be tested against the real API at these loads, because it does not fail. Retries, backoff and truncation handling need a fake server that injects faults.
+- A 30 s timeout and `max_tokens: 1024` both have 8,000 requests behind them now.
+
+**Evidence.** `experiments/results/h_concurrency_sweep_20261212T170917Z.json` (8,032 requests), `h_answers_20261212T170917Z.jsonl` (answer texts, 11 MB, kept locally and not committed), `h_concurrency_sweep_20261212T165808Z.json` (trial). Script: `experiments/h_concurrency_sweep.py`; its stop rules were checked against a fake server before the run. Issue #2, section H.
 
 ## Before the switch: Vertex AI (superseded)
 

@@ -225,3 +225,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Answer texts from the concurrency sweep: large, kept locally
+experiments/results/h_answers_*.jsonl
