@@ -52,6 +52,10 @@ We're less interested in a "completed checklist" and more interested in what you
    | `OPENROUTER_API_KEY` | yes | none | The key Evertune supplied |
    | `OPENROUTER_MODEL` | no | `anthropic/claude-haiku-4.5` | OpenRouter model ID |
    | `OPENROUTER_BASE_URL` | no | `https://openrouter.ai/api/v1` | API root |
+   | `CHAT_RESERVED` | no | `8` | Service: provider slots kept free for chat; batch may use the rest |
+   | `MAX_PENDING` | no | `10000` | Service: unfinished batch requests allowed before new batches get HTTP 429 |
+
+   `DATABASE_URL` is set in `docker-compose.yml`, because it points at the Postgres container.
 3. Check the setup without sending any requests:
 
    ```bash
@@ -97,6 +101,8 @@ Routes:
 | `GET /metrics` | Prometheus metrics |
 
 Chat and batch share the provider's concurrency limit of 64. Batch may hold at most 56 slots, so 8 are always free for chat. The project is whatever bearer token the caller sends (`default` if none); real auth is out of scope.
+
+A Postman collection with every route is in [`docs/llm-service.postman_collection.json`](docs/llm-service.postman_collection.json): import it and run the requests top to bottom. The chat and batch requests spend a fraction of a cent each.
 
 ```bash
 curl -s localhost:8000/v1/batches -H 'Authorization: Bearer acme' -H 'Content-Type: application/json' \

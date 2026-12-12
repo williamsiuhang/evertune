@@ -48,11 +48,11 @@ metrics.PARALLELISM.set(llm.parallelism())
 # At most parallelism() requests reach the provider at once; the rest wait here.
 slots = asyncio.Semaphore(llm.parallelism())
 # Batch work waits here first, which leaves CHAT_RESERVED slots that only chat can take.
-CHAT_RESERVED = 8          # a guess at peak concurrent chats; not measured
+CHAT_RESERVED = int(os.getenv("CHAT_RESERVED", "8"))   # 8 is a guess at peak concurrent chats; not measured
 batch_slots = asyncio.Semaphore(llm.parallelism() - CHAT_RESERVED)
 # Refuse new batches beyond this backlog: about 10 minutes of work at the
 # 17 answers per second that 64 in flight gives (docs/findings.md, H).
-MAX_PENDING = 10_000
+MAX_PENDING = int(os.getenv("MAX_PENDING", "10000"))
 batches: dict[str, dict] = {}
 pending = 0                # batch requests accepted but not finished
 running = set()            # keeps batch tasks alive until they finish
